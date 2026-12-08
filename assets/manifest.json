@@ -1,0 +1,392 @@
+{
+ "heroes": {
+  "jeff": {
+   "anims": {
+    "attack": 9,
+    "burn": 9,
+    "down": 9,
+    "hurt": 7,
+    "idle": 9,
+    "knockback": 9,
+    "skill": 9,
+    "victory": 9
+   },
+   "size": 88,
+   "foot": 75,
+   "top": 13
+  },
+  "erin": {
+   "anims": {
+    "attack": 9,
+    "burn": 9,
+    "down": 9,
+    "hurt": 7,
+    "idle": 9,
+    "knockback": 9,
+    "skill": 9,
+    "victory": 9
+   },
+   "size": 88,
+   "foot": 75,
+   "top": 13
+  },
+  "josh": {
+   "anims": {
+    "attack": 9,
+    "burn": 9,
+    "down": 9,
+    "hurt": 7,
+    "idle": 9,
+    "knockback": 9,
+    "skill": 9,
+    "victory": 9
+   },
+   "size": 88,
+   "foot": 74,
+   "top": 13
+  },
+  "jasper": {
+   "anims": {
+    "attack": 9,
+    "burn": 9,
+    "down": 9,
+    "hurt": 7,
+    "idle": 9,
+    "knockback": 9,
+    "skill": 9,
+    "victory": 9
+   },
+   "size": 84,
+   "foot": 72,
+   "top": 13
+  }
+ },
+ "enemies": {
+  "coal_slime": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 60,
+   "top": 13,
+   "w": 58
+  },
+  "mine_rat": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 3,
+   "w": 55
+  },
+  "rust_bat": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 60,
+   "top": 3,
+   "w": 54
+  },
+  "lamp_wisp": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 59,
+   "top": 3,
+   "w": 37
+  },
+  "rubble_lizard": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 59,
+   "top": 10,
+   "w": 61
+  },
+  "tin_beetle": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 57,
+   "top": 19,
+   "w": 55
+  },
+  "patrol": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 62,
+   "top": 2,
+   "w": 62
+  },
+  "scarecrow": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 64,
+   "top": 2,
+   "w": 53
+  },
+  "wheat_fox": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 2,
+   "w": 60
+  },
+  "mill_moth": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 58,
+   "top": 5,
+   "w": 57
+  },
+  "moss_snail": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 59,
+   "top": 14,
+   "w": 61
+  },
+  "cheese_mouse": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 62,
+   "top": 12,
+   "w": 55
+  },
+  "mouse_knight": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 61,
+   "top": 16,
+   "w": 53
+  },
+  "wheat_serpent": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 61,
+   "top": 6,
+   "w": 61
+  },
+  "clock_soldier": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 62,
+   "top": 2,
+   "w": 49
+  },
+  "marionette": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 7,
+   "w": 42
+  },
+  "box_clown": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 64,
+   "top": 1,
+   "w": 61
+  },
+  "block_golem": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 6,
+   "w": 53
+  },
+  "music_box": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 8,
+   "w": 60
+  },
+  "lanterns": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 61,
+   "top": 2,
+   "w": 50
+  },
+  "carousel_horse": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 59,
+   "top": 5,
+   "w": 63
+  },
+  "snow_letter": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 43,
+   "top": 10,
+   "w": 56
+  },
+  "ink_wolf": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 11,
+   "w": 62
+  },
+  "ice_deer": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 1,
+   "w": 48
+  },
+  "postbox": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 5,
+   "w": 50
+  },
+  "snowman": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 62,
+   "top": 4,
+   "w": 60
+  },
+  "photo_spirit": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 52,
+   "top": 6,
+   "w": 50
+  },
+  "frost_owl": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 7,
+   "w": 39
+  },
+  "metalbound": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 62,
+   "top": 6,
+   "w": 35
+  },
+  "stardust_sprite": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 56,
+   "top": 13,
+   "w": 34
+  },
+  "furnace_warden": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 1,
+   "w": 56
+  },
+  "foundry_hound": {
+   "folder": "monsters",
+   "size": 64,
+   "foot": 63,
+   "top": 6,
+   "w": 58
+  },
+  "rat_king": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 122,
+   "top": 4,
+   "w": 122
+  },
+  "furnace_guardian": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 120,
+   "top": 12,
+   "w": 120
+  },
+  "crow_thief": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 125,
+   "top": 6,
+   "w": 110
+  },
+  "straw_reaper": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 124,
+   "top": 3,
+   "w": 112
+  },
+  "lantern_dragon": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 123,
+   "top": 7,
+   "w": 116
+  },
+  "puppet_king": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 126,
+   "top": 5,
+   "w": 120
+  },
+  "ink_alpha": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 123,
+   "top": 18,
+   "w": 125
+  },
+  "unsent_letters": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 122,
+   "top": 9,
+   "w": 108
+  },
+  "vahl": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 123,
+   "top": 6,
+   "w": 102
+  },
+  "vahl_alt": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 126,
+   "top": 10,
+   "w": 101
+  },
+  "furnace_guardian_alt": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 122,
+   "top": 5,
+   "w": 108
+  },
+  "unsent_letters_alt": {
+   "folder": "bosses",
+   "size": 128,
+   "foot": 123,
+   "top": 8,
+   "w": 116
+  }
+ },
+ "icons": [
+  "frog",
+  "shadowdog",
+  "toyarmy",
+  "scrapguard",
+  "m_emberiron",
+  "m_thundercobalt",
+  "m_mossgold",
+  "m_moonbismuth",
+  "m_starsilver",
+  "m_frostnickel",
+  "m_rustcopper",
+  "m_nighttin",
+  "pouch",
+  "dinner",
+  "potion",
+  "rust"
+ ]
+}

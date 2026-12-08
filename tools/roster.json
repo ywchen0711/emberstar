@@ -1,0 +1,330 @@
+{
+ "heroes": {
+  "jeff": {
+   "name": "Jeff",
+   "role": "物攻坦",
+   "id": "fadd5653-7169-493d-976a-6e078b01f8cb"
+  },
+  "erin": {
+   "name": "Erin",
+   "role": "補師",
+   "id": "0a4cfdee-df11-4e12-91bb-e8530fe9d5c2"
+  },
+  "josh": {
+   "name": "Josh",
+   "role": "魔法師",
+   "id": "d25884b8-6f26-4c75-b01d-1c70b692c0a0"
+  },
+  "jasper": {
+   "name": "Jasper",
+   "role": "召喚",
+   "id": "be97ea42-e6ed-4cbc-8d81-b25a28dfef4e"
+  }
+ },
+ "monsters": [
+  [
+   "coal_slime",
+   "煤灰史萊姆",
+   "灰風鎮",
+   "929247fa-e31b-4c20-b315-5ec9cedea16e"
+  ],
+  [
+   "mine_rat",
+   "礦坑鼠",
+   "灰風鎮",
+   "85924bd9-3128-4151-a2d0-f46d1063a584"
+  ],
+  [
+   "rust_bat",
+   "鏽蝕蝙蝠",
+   "灰風鎮",
+   "12a06548-4645-4aea-a8be-e50a18f99627"
+  ],
+  [
+   "lamp_wisp",
+   "礦燈鬼火",
+   "灰風鎮",
+   "e1792ecb-c705-43d5-97dd-95b9c890079a"
+  ],
+  [
+   "rubble_lizard",
+   "碎石蜥蜴",
+   "灰風鎮",
+   "dba7a9a3-fb10-40ac-9196-f0ef056100ff"
+  ],
+  [
+   "tin_beetle",
+   "鐵皮甲蟲",
+   "灰風鎮",
+   "47c98ebd-2b20-4f87-ac0f-3af2b05a3daa"
+  ],
+  [
+   "patrol",
+   "帝國巡查兵",
+   "灰風鎮",
+   "3eceea73-b95a-4d6e-a6d2-c47b1bef3e3a"
+  ],
+  [
+   "scarecrow",
+   "稻草人",
+   "銅鈴麥原",
+   "b81c2aff-c7ae-4851-87c7-c49f9c2f9ae6"
+  ],
+  [
+   "wheat_fox",
+   "麥穗狐",
+   "銅鈴麥原",
+   "e3173897-c477-409d-b1ef-67fdcace0e01"
+  ],
+  [
+   "mill_moth",
+   "風車蛾",
+   "銅鈴麥原",
+   "a5e24d93-a7e1-4437-afe6-7fb48f2cc820"
+  ],
+  [
+   "moss_snail",
+   "金苔蝸牛",
+   "銅鈴麥原",
+   "bc2421d1-59e9-4728-8f6a-84defc9dd468"
+  ],
+  [
+   "cheese_mouse",
+   "發霉起司鼠",
+   "銅鈴麥原",
+   "b8aec86a-672e-4938-bf46-eca55fc8f908"
+  ],
+  [
+   "mouse_knight",
+   "田鼠騎士",
+   "銅鈴麥原",
+   "ee7449f5-8181-44af-b8c5-563879de9e2f"
+  ],
+  [
+   "wheat_serpent",
+   "麥浪蛇",
+   "銅鈴麥原",
+   "3588f607-4605-4e3e-807e-85826a1930f1"
+  ],
+  [
+   "clock_soldier",
+   "發條士兵",
+   "齒輪夜市城",
+   "824d32ea-f233-495a-b6ab-9265637382e9"
+  ],
+  [
+   "marionette",
+   "斷線木偶",
+   "齒輪夜市城",
+   "90d787aa-d040-4997-8f68-e543e54b3688"
+  ],
+  [
+   "box_clown",
+   "跳跳箱小丑",
+   "齒輪夜市城",
+   "abce6fff-e200-48bd-a9fd-d12fb344a16a"
+  ],
+  [
+   "block_golem",
+   "積木魔像",
+   "齒輪夜市城",
+   "24f9911c-d684-4caf-80e1-a59a84ab945d"
+  ],
+  [
+   "music_box",
+   "走音八音盒",
+   "齒輪夜市城",
+   "c4adb999-016f-49f2-bb2c-f8b90cf3f422"
+  ],
+  [
+   "lanterns",
+   "紙燈籠群",
+   "齒輪夜市城",
+   "f3805038-773c-4a70-b9aa-debf39f7b969"
+  ],
+  [
+   "carousel_horse",
+   "壞掉的旋轉木馬馬",
+   "齒輪夜市城",
+   "d7b1024c-afb8-45b8-adfc-6d97cc35618a"
+  ],
+  [
+   "snow_letter",
+   "雪信封",
+   "霜信森林",
+   "63b5aca0-b37f-4165-9157-ee5f1167571e"
+  ],
+  [
+   "ink_wolf",
+   "墨水狼",
+   "霜信森林",
+   "bac70f02-e5eb-4bd5-8d3f-66ec6d6a885d"
+  ],
+  [
+   "ice_deer",
+   "冰燈鹿",
+   "霜信森林",
+   "c5de7061-7435-43e3-bf2e-df567c827c7f"
+  ],
+  [
+   "postbox",
+   "空郵筒",
+   "霜信森林",
+   "58b6089c-5153-40ea-a404-573309174fb4"
+  ],
+  [
+   "snowman",
+   "雪人守衛",
+   "霜信森林",
+   "8ae1132e-13b5-47d7-ac1b-2cf70287c671"
+  ],
+  [
+   "photo_spirit",
+   "褪色的照片精",
+   "霜信森林",
+   "af6741f1-2032-4ab1-bbbb-d7681360d02c"
+  ],
+  [
+   "frost_owl",
+   "霜鎳貓頭鷹",
+   "霜信森林",
+   "3ed0bd1a-dc50-489e-ba3f-409bb7316c13"
+  ],
+  [
+   "metalbound",
+   "金屬入骨者",
+   "全區",
+   "8ac92c00-2c52-46a6-82ee-25db7e1c1f66"
+  ],
+  [
+   "stardust_sprite",
+   "星屑精靈（稀有）",
+   "全區",
+   "b9f1500b-7aa5-4e43-8f49-4b811bb62999"
+  ],
+  [
+   "furnace_warden",
+   "帝國收爐衛兵",
+   "燼心邊境",
+   "7ddcce91-b506-4783-a597-0c9f282225d3"
+  ],
+  [
+   "foundry_hound",
+   "鑄塔機械犬",
+   "燼心邊境",
+   "8486b93a-236b-46db-811b-66cd6bc270c7"
+  ]
+ ],
+ "bosses": [
+  [
+   "rat_king",
+   "礦坑鼠王（第1章中盤）",
+   "3b67c984-26c8-4a45-a872-59063579b4da"
+  ],
+  [
+   "furnace_guardian",
+   "礦坑熔爐守衛（第1章）",
+   "e894346e-bdd4-41c3-ab7b-2a1b739afb26"
+  ],
+  [
+   "crow_thief",
+   "麥田大烏鴉（第2章中盤）",
+   "24f1d197-ead3-43d8-bf4a-da02a91f0a53"
+  ],
+  [
+   "straw_reaper",
+   "稻草收割者（第2章）",
+   "1df13a1b-adb2-4eaf-93d7-81d520be73ac"
+  ],
+  [
+   "lantern_dragon",
+   "夜市紙龍燈（第3章中盤）",
+   "1b8d1252-4ca0-4baf-9d96-bc0e97c737c9"
+  ],
+  [
+   "puppet_king",
+   "發條傀儡王（第3章）",
+   "e15b2975-d3ea-4013-be09-609db59e5657"
+  ],
+  [
+   "ink_alpha",
+   "墨水狼王（第4章中盤）",
+   "5628d472-d740-4c74-8b59-022abf7759d9"
+  ],
+  [
+   "unsent_letters",
+   "未寄之信（第4章）",
+   "6e096a44-dd51-4d4f-9713-379ae3d037a3"
+  ],
+  [
+   "vahl",
+   "收爐官・瓦爾（季末）",
+   "e950ba03-8ccf-47ba-8c6f-71b466c436f2"
+  ],
+  [
+   "vahl_alt",
+   "收爐官・瓦爾（備選）",
+   "79c53427-f8d9-493e-acfb-1c3573693e1a"
+  ],
+  [
+   "furnace_guardian_alt",
+   "礦坑熔爐守衛（備選）",
+   "e6641a45-95cb-41c1-b99f-bc345a0a5d54"
+  ],
+  [
+   "unsent_letters_alt",
+   "未寄之信（備選）",
+   "39bd5829-6f9c-47d6-b400-1a760fea5571"
+  ]
+ ],
+ "heroes_v1": {
+  "jeff": {
+   "name": "Jeff（舊版）",
+   "role": "物攻坦",
+   "id": "3be4ec2d-ea35-4e61-8756-6ab85c186972"
+  },
+  "erin": {
+   "name": "Erin（舊版）",
+   "role": "補師",
+   "id": "9fee9781-6beb-44c5-9d82-67d752b61277"
+  },
+  "josh": {
+   "name": "Josh（舊版）",
+   "role": "魔法師",
+   "id": "4988f829-9e83-4a61-9cef-e07aec4f5931"
+  },
+  "jasper": {
+   "name": "Jasper（舊版）",
+   "role": "召喚",
+   "id": "3289673a-c726-4e39-b5a3-4f20163daf02"
+  }
+ },
+ "items": {
+  "frog": "8101cd37-df18-497d-9d4a-359856746f4c",
+  "shadowdog": "6b0487c5-e00e-408a-bc14-bd1b4eaa8e60",
+  "toyarmy": "a81cd6cf-de32-4623-9443-47b2e7b73693",
+  "scrapguard": "6a17e98b-4f74-48c8-b30e-1111a30da89c",
+  "m_emberiron": "5fe4feac-57c2-4ba6-bf1c-12d9c02cbad3",
+  "m_thundercobalt": "47460ab5-c508-464f-a9e0-43937ab27672",
+  "m_mossgold": "033b1377-6a9f-4045-99c7-f336df1f15f0",
+  "m_moonbismuth": "6a34e514-6f8b-4240-a97c-a9769f201041",
+  "m_starsilver": "7ed7dd99-92db-4b0e-99de-2d7673631088",
+  "m_frostnickel": "b349c077-bc44-4764-9e36-2b9db2048e8b",
+  "m_rustcopper": "25deea8b-b7fe-4af8-a67c-91d2d404ff70",
+  "m_nighttin": "208c8a93-a8a6-42fb-996f-67d43312238d",
+  "pouch": "be0fbf7f-b63f-40e1-b83f-5633e4490181",
+  "dinner": "c57402d5-b418-43d7-8500-cd2a61c38fb3",
+  "potion": "b4b4d702-495d-415a-8b56-cc95f9e76f0e",
+  "rust": "195ddb82-d427-4c68-b41c-38c2b976c822"
+ },
+ "music": {
+  "battle": "e08801dd-f17d-4829-9144-446950c193fc",
+  "boss": "35290526-3daf-4d09-a98e-62ecf9649e7a",
+  "victory": "131c4d59-c8a0-420d-a426-3be7d4643ea6"
+ },
+ "backdrops": {
+  "village": "1e4d2115-5f68-4369-8979-65017b386da1",
+  "mine": "11c7dd14-1e5a-4373-804f-fe51160760b6",
+  "furnace": "6aa7220b-0f77-4ae6-af07-30f184f67f8c"
+ }
+}
