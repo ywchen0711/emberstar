@@ -334,7 +334,13 @@
   "pr_tower": "e2fec5ba-8f27-4f24-89f0-ca2cb4725924",
   "pr_home": "1b793a3d-5e68-4c61-8c55-3d26bb05f5d8",
   "map_mine1": "dba7fc81-e2c0-4f22-8445-b74a35bedcef",
-  "map_mine2": "b3725a8b-4c1c-4c1f-8ba6-d34257238cdf"
+  "map_mine2": "b3725a8b-4c1c-4c1f-8ba6-d34257238cdf",
+  "map_farm": "c548cccb-7d05-4dde-8815-192ac9e133aa",
+  "map_wheat": "085f4d5a-3c27-473d-a9be-04fcccc8796e",
+  "map_mill": "46db0c1d-1183-4a8f-9a71-c42858e47254",
+  "wheat": "02e352c1-2c5d-4bc9-9f5f-dca16c38e989",
+  "mill": "cc476ff1-82f6-4b5c-a9b3-6d0b1060c8b7",
+  "mossfield": "67ac447e-5f73-4b53-8b2e-15b955e8824a"
  },
  "npcs": {
   "glenn": [
@@ -356,6 +362,26 @@
   "lan": [
    "阿蘭",
    "362af87e-7a51-4520-b210-51ce591d7789"
+  ],
+  "mila": [
+   "米拉",
+   "804263b7-e87d-42fc-b77d-a86dddc0ad8b"
+  ],
+  "tom": [
+   "湯姆",
+   "3d63f9c0-cd9b-4d78-832e-4eb95135f96e"
+  ],
+  "statue": [
+   "米拉的媽媽",
+   "ebfcc196-c770-48ad-a151-28723aa00999"
+  ],
+  "vahl": [
+   "瓦爾",
+   "ab134048-c55d-4484-b848-0dac9391a803"
+  ],
+  "fu": [
+   "阿福",
+   "f3f6e389-e6d0-4986-94fa-beb0fcedd063"
   ]
  },
  "walk_v3": {

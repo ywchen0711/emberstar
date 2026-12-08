@@ -19,6 +19,8 @@
     create(data) {
       data = data || {};
       const M = this.M = MAPS[data.map || 'town'];
+      window.EMBER.party();
+      if (M.ch && (window.EMBER.ch || 1) < M.ch) window.EMBER.ch = M.ch;
       this.mapKey = data.map || 'town';
       this.runId = (this.runId || 0) + 1;
       this.leaving = false; this.target = null; this.resolveFight = null;
@@ -39,6 +41,7 @@
       this.input.keyboard.on('keydown', (e) => {
         if (this.keyHandler) return this.keyHandler(e.code);
         if (['Enter', 'Space', 'KeyZ'].includes(e.code)) this.interact();
+        else if (['Escape', 'KeyM', 'KeyX'].includes(e.code) && !this.busy) this.openMenu();
       });
       this.input.on('pointerdown', (p) => {
         if (this.clickHandler) return this.clickHandler(p);
@@ -82,7 +85,7 @@
       this.prompt = this.add.text(0, 0, '！', { fontFamily: SERIF, fontSize: 30, fontStyle: '900', color: '#ffe08a', stroke: '#2a1408', strokeThickness: 6 }).setOrigin(0.5).setDepth(5000).setVisible(false);
       this.tweens.add({ targets: this.prompt, scale: 1.2, duration: 400, yoyo: true, repeat: -1 });
       this.goal = this.add.text(20, H - 20, '', { fontFamily: FONT, fontSize: 22, color: '#fff3d6', backgroundColor: '#000000aa', padding: { x: 12, y: 6 } }).setOrigin(0, 1).setScrollFactor(0).setDepth(1500);
-      this.hint = this.add.text(W - 20, H - 20, '方向鍵／WASD 移動　Enter 對話・調查　也可以用滑鼠點', { fontFamily: FONT, fontSize: 18, color: '#d8cdb8', backgroundColor: '#00000088', padding: { x: 10, y: 4 } }).setOrigin(1, 1).setScrollFactor(0).setDepth(1500);
+      this.hint = this.add.text(W - 20, H - 20, '方向鍵／WASD 移動　Enter 對話・調查　Esc 選單', { fontFamily: FONT, fontSize: 18, color: '#d8cdb8', backgroundColor: '#00000088', padding: { x: 10, y: 4 } }).setOrigin(1, 1).setScrollFactor(0).setDepth(1500);
       this.makeStatus();
       this.cameras.main.startFollow(this.lead.spr, true, 0.12, 0.12);
       for (const d of DIRS) for (const k of ORDER) {
@@ -146,7 +149,7 @@
     refreshStatus() {
       const P = window.EMBER.party();
       for (const r of this.statusRows) {
-        const f = P[r.k], max = HEROES[r.k].hp, t = Math.max(0, f.hp / max);
+        const f = P[r.k], max = window.EMBER.maxHp(r.k), t = Math.max(0, f.hp / max);
         r.bar.width = 120 * t; r.bar.fillColor = t > 0.5 ? 0x7ad36a : t > 0.25 ? 0xe8c64a : 0xe0583e;
         r.num.setText(`${Math.round(f.hp)}/${max}`);
       }
@@ -280,8 +283,8 @@
       const P = window.EMBER.party();
       for (const k of ORDER) {
         const f = P[k];
-        f.hp = HEROES[k].hp; f.mp = window.EMBER.MP[k]; f.rust = 0;
-        for (const m of HEROES[k].metals) f.pouch[m] = Math.max(f.pouch[m], 3);
+        f.hp = window.EMBER.maxHp(k); f.mp = window.EMBER.maxMp(k); f.rust = 0;
+        for (const m of f.metals) f.pouch[m] = Math.max(f.pouch[m] || 0, 3);
       }
       this.sound.play('s_heal', { volume: 0.6 });
       for (const h of this.heroes) {
@@ -289,7 +292,7 @@
         em.explode(14); this.time.delayedCall(1000, () => em.destroy());
       }
       this.refreshStatus();
-      await this.say([[null, '全家休息了一會兒。生命、精神全滿，鏽痕消退，金屬囊補到每種 3 片。']]);
+      await this.say([[null, '全家休息了一會兒。生命、精神全滿，鏽痕消退，金屬囊補到每種 3 片。（Esc 選單可以存檔）']]);
     }
 
     // ---------- fights
@@ -303,7 +306,7 @@
       const E = this.M.encounters;
       const table = typeof E.table === 'function' ? E.table.call(this) : E.table;
       if (!table.length) return Promise.resolve();
-      return this.fight({ bg: E.bg, music: 'battle', enemies: pick(table) });
+      return this.fight({ bg: E.bg, music: 'battle', enemies: pick(table), flee: true });
     }
     // a battle: the map sleeps, the battle scene runs, then wakes the map with the result
     fight(def) {
@@ -343,17 +346,198 @@
       await new Promise((r) => this.tweens.add({ targets: dim, fillAlpha: 0.75, duration: 1200, onComplete: r }));
       const mk = (y, t, st) => this.add.text(W / 2, H / 2 + y, t, st).setOrigin(0.5).setScrollFactor(0).setDepth(1950).setAlpha(0);
       const t1 = mk(-50, '燼星之子', { fontFamily: SERIF, fontSize: 84, fontStyle: '900', color: '#ffe2a8', stroke: '#3a1408', strokeThickness: 8 });
-      const t2 = mk(50, '第一章　灰風鎮（試玩）　完', { fontFamily: SERIF, fontSize: 30, color: '#f3e3c3' });
-      const t3 = mk(110, '一家人的旅程，才剛開始。', { fontFamily: FONT, fontSize: 24, color: '#d8cdb8' });
+      const C = CHAPTER_END[window.EMBER.ch] || CHAPTER_END[1];
+      const t2 = mk(50, C.title, { fontFamily: SERIF, fontSize: 30, color: '#f3e3c3' });
+      const t3 = mk(110, C.sub, { fontFamily: FONT, fontSize: 24, color: '#d8cdb8' });
       this.tweens.add({ targets: [t1, t2, t3], alpha: 1, duration: 1200 });
-      window.__ended = true;
-      if (AUTO) return;
-      await this.wait(3000);
-      await new Promise((r) => { this.keyHandler = () => r(); this.clickHandler = () => r(); });
+      if (!C.next) window.__ended = true;
+      await this.wait(AUTO ? 600 : 3000);
+      if (!AUTO) await new Promise((r) => { this.keyHandler = () => r(); this.clickHandler = () => r(); });
       this.keyHandler = null; this.clickHandler = null;
       v.stop(); this.music.stop();
-      this.scene.start('Title');
+      if (!C.next) { if (!AUTO) this.scene.start('Title'); return; }
+      window.EMBER.ch = C.next.ch;
+      this.saveGame(C.next.map, null);
+      this.leaving = true;
+      this.scene.restart({ map: C.next.map });
     }
+
+    // ---------- saving
+    saveGame(map, at) {
+      const E = window.EMBER;
+      const p = this.lead ? this.lead.spr : null;
+      const data = { v: 2, map: map || this.mapKey, at: at !== undefined ? at : (p ? [Math.round(p.x / MS), Math.round(p.y / MS), this.lead.dir] : null),
+        fam: E.party(), flags: E.flags, inv: E.inv, coins: E.coins, ch: E.ch, codex: E.codex, tips: E.tips, tipShown: E.tipShown, time: Date.now() };
+      try { localStorage.setItem('emberstar_save', JSON.stringify(data)); return true; } catch (e) { return false; }
+    }
+
+    // ---------- the field menu (Esc)
+    card(w, h) {
+      const c = this.add.container(W / 2, H / 2).setScrollFactor(0).setDepth(2500);
+      const g = this.add.graphics(); g.fillStyle(0x0b0710, 0.92); g.fillRoundedRect(-w / 2, -h / 2, w, h, 12);
+      g.lineStyle(2, 0xc8a060, 0.8); g.strokeRoundedRect(-w / 2, -h / 2, w, h, 12);
+      c.add(g); return c;
+    }
+    // a vertical list; resolves the index, or -1 on Esc
+    flist(items, { title = '', w = 460, desc = true } = {}) {
+      return new Promise((resolve) => {
+        const lh = 38, h = 70 + items.length * lh + (desc ? 50 : 0);
+        const c = this.card(w, h);
+        if (title) c.add(this.add.text(0, -h / 2 + 18, title, { fontFamily: SERIF, fontSize: 24, fontStyle: '900', color: '#ffd080' }).setOrigin(0.5, 0));
+        const top = -h / 2 + 62;
+        const cur = this.add.text(-w / 2 + 24, top, '▶', { fontFamily: SERIF, fontSize: 22, color: '#ffd080' }); c.add(cur);
+        const info = this.add.text(-w / 2 + 24, h / 2 - 46, '', { fontFamily: FONT, fontSize: 18, color: '#d8cdb8', wordWrap: { width: w - 48, useAdvancedWrap: true } }); c.add(info);
+        let idx = Math.max(0, items.findIndex((it) => !it.disabled));
+        const rows = items.map((it, i) => {
+          const t = this.add.text(-w / 2 + 54, top + i * lh, it.label, { fontFamily: FONT, fontSize: 24, color: it.disabled ? '#6a6060' : '#fff3d6' }).setInteractive({ useHandCursor: true });
+          t.on('pointerover', () => { if (!it.disabled) { idx = i; draw(); } });
+          t.on('pointerdown', () => { if (!it.disabled) { idx = i; done(i); } });
+          c.add(t); return t;
+        });
+        const draw = () => { cur.setY(top + idx * lh); info.setText(desc && items[idx] ? items[idx].desc || '' : ''); };
+        const done = (v) => { this.keyHandler = null; this.clickHandler = null; c.destroy(); this.sound.play('s_cursor', { volume: 0.4 }); resolve(v); };
+        const prevClick = this.clickHandler; void prevClick;
+        this.clickHandler = () => {};
+        this.keyHandler = (code) => {
+          if (code === 'ArrowUp' || code === 'KeyW') { for (let n = 0; n < items.length; n++) { idx = (idx + items.length - 1) % items.length; if (!items[idx].disabled) break; } draw(); }
+          else if (code === 'ArrowDown' || code === 'KeyS') { for (let n = 0; n < items.length; n++) { idx = (idx + 1) % items.length; if (!items[idx].disabled) break; } draw(); }
+          else if (['Enter', 'Space', 'KeyZ'].includes(code)) { if (items[idx] && !items[idx].disabled) done(idx); }
+          else if (['Escape', 'KeyX', 'Backspace', 'KeyM'].includes(code)) done(-1);
+        };
+        draw();
+        if (AUTO) { const ok = items.findIndex((it) => !it.disabled); this.time.delayedCall(60, () => done(ok)); }
+      });
+    }
+    // a page of text; any key closes it
+    fpage(build, w = 1200, h = 640) {
+      return new Promise((resolve) => {
+        const c = this.card(w, h);
+        build(c, w, h);
+        const close = () => { this.keyHandler = null; this.clickHandler = null; c.destroy(); resolve(); };
+        this.time.delayedCall(150, () => { this.keyHandler = () => close(); this.clickHandler = () => close(); });
+      });
+    }
+    async openMenu() {
+      this.busy = true; this.target = null; this.prompt.setVisible(false);
+      const E = window.EMBER;
+      for (;;) {
+        const c = await this.flist([
+          { label: '狀態', desc: '全家的等級、能力、金屬' },
+          { label: '技能', desc: '每個人會的招式' },
+          { label: '道具', desc: `用道具（銅板 ${E.coins}）` },
+          { label: '合金圖鑑', desc: `發現過的合金：${Object.keys(E.codex).length} / 56` },
+          { label: '存檔', desc: '把旅程記下來（標題畫面選「繼續」）' },
+          { label: '關閉', desc: '' },
+        ], { title: '選單' });
+        if (c === 0) await this.pageStatus();
+        else if (c === 1) await this.pageSkills();
+        else if (c === 2) await this.menuItems();
+        else if (c === 3) await this.pageCodex();
+        else if (c === 4) { const ok = this.saveGame(); await this.say([[null, ok ? '存檔完成。' : '存檔失敗（瀏覽器不允許）。']]); }
+        else break;
+      }
+      this.busy = false;
+    }
+    pageStatus() {
+      const E = window.EMBER, P = E.party();
+      return this.fpage((c, w, h) => {
+        c.add(this.add.text(0, -h / 2 + 18, `狀態　　銅板 ${E.coins}　　第 ${E.ch} 章`, { fontFamily: SERIF, fontSize: 24, fontStyle: '900', color: '#ffd080' }).setOrigin(0.5, 0));
+        ORDER.forEach((k, i) => {
+          const f = P[k], d = HEROES[k], x = -w / 2 + 30 + i * (w - 40) / 4, y = -h / 2 + 70;
+          const st = (s) => statAt(k, s, f.lv);
+          const lines = [
+            `Lv ${f.lv}　（下一級 ${expNeed(f.lv) - f.exp}）`,
+            `生命 ${Math.round(f.hp)} / ${st('hp')}`, `精神 ${f.mp} / ${st('mp')}`,
+            `攻擊 ${st('atk')}　魔力 ${st('mag')}`, `防禦 ${st('def')}　速度 ${st('spd')}`, `鏽痕 ${f.rust}`, '', '金屬：',
+            ...f.metals.map((m) => `　${METALS[m].name} ×${f.pouch[m] || 0}${d.metals.includes(m) ? '' : '（家人的）'}`),
+          ];
+          c.add(this.add.text(x, y, `${d.name}　${d.title}`, { fontFamily: FONT, fontSize: 26, color: d.color }));
+          c.add(this.add.text(x, y + 40, lines.join('\n'), { fontFamily: FONT, fontSize: 19, color: '#fff3d6', lineSpacing: 6 }));
+        });
+      });
+    }
+    pageSkills() {
+      const E = window.EMBER;
+      return this.fpage((c, w, h) => {
+        c.add(this.add.text(0, -h / 2 + 18, '技能（〔〕是要先吞的金屬）', { fontFamily: SERIF, fontSize: 24, fontStyle: '900', color: '#ffd080' }).setOrigin(0.5, 0));
+        ORDER.forEach((k, i) => {
+          const x = -w / 2 + 30 + i * (w - 40) / 4, y = -h / 2 + 70, f = E.party()[k];
+          const known = E.skillsOf(k).map((s) => `${s.name}${s.metal ? `〔${METALS[s.metal].name}〕` : ''}${s.mp ? ` ${s.mp}` : ''}`);
+          const next = SKILLS[k].filter((s) => s.lv > f.lv && (!s.metal || f.metals.includes(s.metal))).sort((a, b) => a.lv - b.lv)[0];
+          c.add(this.add.text(x, y, HEROES[k].name, { fontFamily: FONT, fontSize: 26, color: HEROES[k].color }));
+          c.add(this.add.text(x, y + 40, known.join('\n') + (next ? `\n\n下一招：Lv${next.lv}「${next.name}」` : ''), { fontFamily: FONT, fontSize: 18, color: '#fff3d6', lineSpacing: 5 }));
+        });
+      });
+    }
+    pageCodex() {
+      const E = window.EMBER;
+      return this.fpage((c, w, h) => {
+        c.add(this.add.text(0, -h / 2 + 14, `合金圖鑑　${Object.keys(E.codex).length} / 56　　（直排：先吞的「形」　橫列：後吞的「質」）`, { fontFamily: SERIF, fontSize: 22, fontStyle: '900', color: '#ffd080' }).setOrigin(0.5, 0));
+        const x0 = -w / 2 + 150, y0 = -h / 2 + 70, cw = (w - 180) / 8, ch = 62;
+        METAL_KEYS.forEach((m, i) => {
+          c.add(this.add.text(x0 + i * cw + cw / 2, y0, `${METALS[m].name}\n${METALS[m].qual}`, { fontFamily: FONT, fontSize: 17, color: '#' + METALS[m].color.toString(16).padStart(6, '0'), align: 'center' }).setOrigin(0.5, 0));
+          c.add(this.add.text(x0 - 20, y0 + 56 + i * ch + 14, `${METALS[m].name}・${METALS[m].form}`, { fontFamily: FONT, fontSize: 17, color: '#' + METALS[m].color.toString(16).padStart(6, '0') }).setOrigin(1, 0));
+          METAL_KEYS.forEach((q, j) => {
+            const nm = window.EMBER.alloyName(m, q), got = E.codex[nm];
+            c.add(this.add.text(x0 + j * cw + cw / 2, y0 + 56 + i * ch + 14, m === q ? '精煉' : got ? nm : '？', { fontFamily: SERIF, fontSize: got ? 24 : 20, fontStyle: got ? '900' : 'normal', color: m === q ? '#5a5050' : got ? '#fff3d6' : '#6a6060' }).setOrigin(0.5, 0));
+          });
+        });
+      });
+    }
+    async menuItems() {
+      const E = window.EMBER;
+      for (;;) {
+        const inv = Object.entries(E.inv).filter(([, n]) => n > 0);
+        if (!inv.length) { await this.say([[null, '沒有道具。']]); return; }
+        const i = await this.flist(inv.map(([k, n]) => ({ label: `${ITEMS[k].name}　×${n}`, desc: ITEMS[k].desc })), { title: `道具　（銅板 ${E.coins}）` });
+        if (i < 0) return;
+        const [key] = inv[i], it = ITEMS[key], P = E.party();
+        let who = ORDER;
+        if (it.target !== 'allies') {
+          const hi = await this.flist(ORDER.map((k) => ({ label: `${HEROES[k].name}　${Math.round(P[k].hp)}/${E.maxHp(k)}　鏽 ${P[k].rust}`, desc: '' })), { title: `給誰用${it.name}？`, desc: false });
+          if (hi < 0) continue;
+          who = [ORDER[hi]];
+        }
+        E.inv[key]--;
+        for (const k of who) {
+          const f = P[k], u = it.use;
+          if (u.heal) f.hp = Math.min(E.maxHp(k), f.hp + u.heal);
+          if (u.pct) f.hp = Math.min(E.maxHp(k), f.hp + E.maxHp(k) * u.pct);
+          if (u.revive && f.hp <= 0) f.hp = Math.round(E.maxHp(k) * u.revive);
+          if (u.mp) f.mp = Math.min(E.maxMp(k), f.mp + u.mp);
+          if (u.rust) f.rust = Math.max(0, f.rust + u.rust);
+        }
+        this.sound.play('s_heal', { volume: 0.5 });
+        this.refreshStatus();
+      }
+    }
+    // a shop: items and metal flakes for coins
+    async shop(name, stock, flakes = []) {
+      const E = window.EMBER;
+      if (AUTO) return;
+      for (;;) {
+        const rows = [...stock.map((k) => ({ k, label: `${ITEMS[k].name}　${ITEMS[k].price} 銅板`, desc: `${ITEMS[k].desc}（現有 ${E.inv[k] || 0}）`, price: ITEMS[k].price })),
+          ...flakes.map((m) => ({ m, label: `${METALS[m].name}金屬片　${FLAKE_PRICE} 銅板`, desc: `給會燒${METALS[m].name}的家人每人一片。${METALS[m].desc}`, price: FLAKE_PRICE }))];
+        rows.forEach((r) => { r.disabled = E.coins < r.price; });
+        const i = await this.flist(rows, { title: `${name}　　銅板 ${E.coins}` });
+        if (i < 0) return;
+        const r = rows[i];
+        E.coins -= r.price;
+        if (r.k) E.inv[r.k] = (E.inv[r.k] || 0) + 1; else this.give(r.m);
+        this.sound.play('s_cursor', { volume: 0.6 });
+      }
+    }
+    // a family member learns a family metal (story beat)
+    async learn(ch) {
+      const E = window.EMBER, L = LEARN[ch];
+      for (const k of ORDER) {
+        const got = E.learnMetal(k, L[k]);
+        await this.say([[null, `${HEROES[k].name} 學會燒「${METALS[L[k]].name}」了！${got.length ? `　新招式：${got.join('、')}` : ''}`]]);
+      }
+      this.sound.play('s_combo', { volume: 0.5 });
+    }
+    // exp handed out by story events (not battles)
+    bonusExp(n) { const E = window.EMBER; for (const k of ORDER) E.gainExp(k, n); this.refreshStatus(); }
 
     // ---------- test mode: visit everything on the map, fight once, move on
     async autoplay() {
@@ -368,6 +552,9 @@
         await go(t.x / MS, t.y / MS + 22);
         await this.interact();
       }
+      // the test skips random fights, so bring the family up to the level the map expects
+      const E = window.EMBER;
+      if (this.M.lv) for (const k of ORDER) while (E.party()[k].lv < this.M.lv) E.gainExp(k, expNeed(E.party()[k].lv));
       if (this.M.encounters) { this.busy = true; await this.encounter(); this.busy = false; }
       for (const st of this.M.auto || []) await go(st[0], st[1]);
     }
@@ -494,7 +681,7 @@
 
   // ---------------------------------------------------------------- the furnace hall
   MAPS.mine2 = {
-    bg: 'bg_map_mine2', music: 'mu_prologue', musicVol: 0.3, ambient: 0xff5a20, start: [258, 296, 'north'],
+    lv: 5, bg: 'bg_map_mine2', music: 'mu_prologue', musicVol: 0.3, ambient: 0xff5a20, start: [258, 296, 'north'],
     walk: [R(96, 192, 412, 352), R(200, 176, 320, 194)],
     blocks: [R(160, 286, 206, 318), R(352, 286, 400, 318), R(150, 318, 176, 336)],
     spots: [{ key: 'lamp', x: 128, y: 338, rest: true, talk: (f) => f ? { lines: [
@@ -595,6 +782,13 @@
     ], after() { this.give('starsilver'); } } : { lines: [['josh', '只剩下月亮的倒影了。']] },
   };
 
-  window.EMBER.MAPS = MAPS;
+  // chapter end cards; next: where the story goes on
+  const CHAPTER_END = {
+    1: { title: '第一章　灰風鎮　完', sub: '礦坑的另一頭，是一片金色的麥田。', next: { ch: 2, map: 'farm' } },
+    2: { title: '第二章　銅鈴麥原　完', sub: '風車的扇葉，把一家人送上了夜空。', next: null },
+  };
+  window.EMBER.CHAPTER_END = CHAPTER_END;
+  window.EMBER.MAPS = MAPS; window.EMBER.Field = Field;
+  window.EMBER.FK = { MS, CS, R, S, DIRS, ORDER, pick };
   (window.EMBER_SCENES = window.EMBER_SCENES || []).push(Field);
 })();
