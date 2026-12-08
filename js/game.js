@@ -163,7 +163,7 @@
     // ---------- units
     makeHero(k) {
       const d = HEROES[k], h = MAN.heroes[k], [x, y] = HERO_POS[k];
-      const spr = this.add.sprite(x, y, `h_${k}_idle`, 0).setOrigin(0.5, h.foot / h.size).setScale(d.scale).setDepth(y).play(`${k}_idle`);
+      const spr = this.add.sprite(x, y, `h_${k}_idle`, 0).setOrigin(0.5, h.foot / h.size).setScale(d.scale).setDepth(y).play({ key: `${k}_idle`, startFrame: Phaser.Math.Between(0, 11) });
       const u = { kind: 'hero', key: k, d, spr, home: { x, y }, burn: null, defending: false, down: false, height: (h.foot - h.top) * d.scale };
       Object.defineProperty(u, 'hp', { get: () => this.fam[k].hp, set: (v) => { this.fam[k].hp = v; } });
       Object.defineProperty(u, 'mp', { get: () => this.fam[k].mp, set: (v) => { this.fam[k].mp = v; } });

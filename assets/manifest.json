@@ -6,7 +6,7 @@
     "burn": 9,
     "down": 9,
     "hurt": 7,
-    "idle": 9,
+    "idle": 12,
     "knockback": 9,
     "skill": 9,
     "victory": 9
@@ -21,7 +21,7 @@
     "burn": 9,
     "down": 9,
     "hurt": 7,
-    "idle": 9,
+    "idle": 12,
     "knockback": 9,
     "skill": 9,
     "victory": 9
@@ -36,7 +36,7 @@
     "burn": 9,
     "down": 9,
     "hurt": 7,
-    "idle": 9,
+    "idle": 12,
     "knockback": 9,
     "skill": 9,
     "victory": 9
@@ -51,7 +51,7 @@
     "burn": 9,
     "down": 9,
     "hurt": 7,
-    "idle": 9,
+    "idle": 12,
     "knockback": 9,
     "skill": 9,
     "victory": 9
