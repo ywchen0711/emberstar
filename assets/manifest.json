@@ -388,5 +388,28 @@
   "dinner",
   "potion",
   "rust"
+ ],
+ "walk": {
+  "jeff": 6,
+  "erin": 6,
+  "josh": 6,
+  "jasper": 6
+ },
+ "npcs": {
+  "glenn": "葛倫",
+  "granny": "糖果阿嬤",
+  "lily": "小莉",
+  "patrol": "帝國巡查兵",
+  "lan": "阿蘭"
+ },
+ "dirs": [
+  "east",
+  "south-east",
+  "south",
+  "south-west",
+  "west",
+  "north-west",
+  "north",
+  "north-east"
  ]
 }

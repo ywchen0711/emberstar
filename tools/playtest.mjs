@@ -17,7 +17,7 @@ const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Googl
 const page = await browser.newPage();
 await page.setViewport({ width: 1376, height: 768 });
 const errors = [];
-page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
+page.on('console', (m) => { if (['error', 'warning', 'warn'].includes(m.type())) errors.push(m.type() + ': ' + m.text()); });
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 await page.setRequestInterception(true);
 page.on('request', (req) => {
@@ -31,10 +31,10 @@ await page.goto(`http://local.test/index.html?${query}`);
 const t0 = Date.now(); let n = 0, last = -1;
 while ((Date.now() - t0) / 1000 < secs) {
   await new Promise((r) => setTimeout(r, 3000));
-  const st = await page.evaluate(() => ({ step: window.__step, ended: !!window.__ended }));
+  const st = await page.evaluate(() => ({ step: (window.__scene||'') + ':' + window.__step, ended: !!window.__ended }));
   if (st.step !== last) { console.log(`t=${((Date.now() - t0) / 1000).toFixed(0)}s step ${st.step}`); last = st.step; }
   await page.screenshot({ path: path.join(out, `s${String(n++).padStart(3, '0')}.png`) });
   if (st.ended) { console.log('ENDED'); break; }
 }
-console.log('errors:', [...new Set(errors)].slice(0, 20));
+console.log('errors:', [...new Set(errors)].slice(0, 40));
 await browser.close();

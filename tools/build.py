@@ -37,5 +37,25 @@ for name, i in R.get('items', {}).items():
         open(p, 'wb').write(data)
     Image.open(p).convert('RGBA').save(f'assets/icons/{name}.png'); man['icons'].append(name)
 
+# exploration: hero walk strips (one per direction) and 8-direction stills for heroes and NPCs
+DIRS = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east']
+man['walk'] = {}
+for k in R['heroes']:
+    rot = Image.new('RGBA', (64 * 8, 64))
+    for i, d in enumerate(DIRS):
+        rot.paste(Image.open(f'art/heroes/{k}/{d}.png').convert('RGBA'), (i * 64, 0))
+        fs = sorted(f for f in os.listdir(f'art/heroes/{k}/walk') if f.startswith(d + '_'))
+        strip = Image.new('RGBA', (64 * len(fs), 64))
+        for j, f in enumerate(fs): strip.paste(Image.open(f'art/heroes/{k}/walk/{f}').convert('RGBA'), (j * 64, 0))
+        strip.save(f'assets/walk/{k}_{d}.png')
+        man['walk'][k] = len(fs)
+    rot.save(f'assets/walk/{k}_rot.png')
+man['npcs'] = {}
+for k, (nm, _) in R['npcs'].items():
+    rot = Image.new('RGBA', (64 * 8, 64))
+    for i, d in enumerate(DIRS): rot.paste(Image.open(f'art/npcs/{k}/{d}.png').convert('RGBA'), (i * 64, 0))
+    rot.save(f'assets/npcs/{k}_rot.png'); man['npcs'][k] = nm
+man['dirs'] = DIRS
+
 json.dump(man, open('assets/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(man['heroes']), len(man['enemies']), len(man['icons']))

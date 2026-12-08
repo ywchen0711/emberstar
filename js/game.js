@@ -34,8 +34,16 @@
         for (const [k, e] of Object.entries(MAN.enemies)) this.load.image(`e_${k}`, `assets/${e.folder}/${k}.png`);
         for (const n of MAN.icons) this.load.image(`i_${n}`, `assets/icons/${n}.png`);
       });
-      for (const b of ['village', 'mine', 'furnace']) this.load.image(`bg_${b}`, `assets/bg/${b}.png`);
-      for (const m of ['battle', 'boss', 'victory']) this.load.audio(`mu_${m}`, `assets/audio/${m}.mp3`);
+      this.load.once('filecomplete-json-man', () => {
+        for (const k of Object.keys(MAN.walk)) {
+          this.load.spritesheet(`w_${k}_rot`, `assets/walk/${k}_rot.png`, { frameWidth: 64, frameHeight: 64 });
+          for (const d of MAN.dirs) this.load.spritesheet(`w_${k}_${d}`, `assets/walk/${k}_${d}.png`, { frameWidth: 64, frameHeight: 64 });
+        }
+        for (const k of Object.keys(MAN.npcs)) this.load.spritesheet(`n_${k}_rot`, `assets/npcs/${k}_rot.png`, { frameWidth: 64, frameHeight: 64 });
+      });
+      for (const b of ['village', 'mine', 'furnace', 'town']) this.load.image(`bg_${b}`, `assets/bg/${b}.png`);
+      for (const b of ['star', 'crater', 'tower', 'home']) this.load.image(`pr_${b}`, `assets/bg/pr_${b}.png`);
+      for (const m of ['battle', 'boss', 'victory', 'town', 'prologue']) this.load.audio(`mu_${m}`, `assets/audio/${m}.mp3`);
       for (const s of ['hit', 'quake', 'heal', 'light', 'ice', 'summon', 'burn', 'enemydie', 'cursor', 'claw', 'vial', 'combo']) this.load.audio(`s_${s}`, `assets/sfx/${s}.mp3`);
     }
     create() {
@@ -60,7 +68,9 @@
           this.anims.create({ key: `${k}_${a}`, frames: this.anims.generateFrameNumbers(`h_${k}_${a}`), frameRate: FPS[a] || 10, repeat: a === 'idle' ? -1 : 0 });
         }
       }
-      this.scene.start(AUTO || START_STEP ? 'Game' : 'Title');
+      window.EMBER.MAN = MAN;
+      const want = Q.get('scene');
+      this.scene.start(want || (Q.has('step') ? 'Game' : 'Title'));
     }
   }
 
@@ -81,9 +91,10 @@
       const go = this.add.text(380, 470, '按任意鍵　或　點一下開始', { fontFamily: FONT, fontSize: 28, color: '#fff3d6' }).setOrigin(0.5).setDepth(950);
       this.tweens.add({ targets: go, alpha: 0.25, duration: 800, yoyo: true, repeat: -1 });
       this.add.text(380, 700, '方向鍵／滑鼠 選擇　Enter 確定　Esc 返回', { fontFamily: FONT, fontSize: 20, color: '#c9b9a0' }).setOrigin(0.5).setDepth(950);
-      const start = () => { this.sound.play('s_cursor'); this.cameras.main.fadeOut(500, 0, 0, 0); this.time.delayedCall(520, () => this.scene.start('Game')); };
+      const start = () => { this.sound.play('s_cursor'); this.cameras.main.fadeOut(500, 0, 0, 0); this.time.delayedCall(520, () => this.scene.start(this.scene.manager.keys.Prologue ? 'Prologue' : 'Town')); };
       this.input.keyboard.once('keydown', start);
       this.input.once('pointerdown', start);
+      if (AUTO) this.time.delayedCall(500, start);
     }
   }
 
@@ -99,7 +110,8 @@
   class Game extends Phaser.Scene {
     constructor() { super('Game'); }
 
-    create() {
+    create(data) {
+      data = data || {};
       this.cameras.main.fadeIn(500, 0, 0, 0);
       if (AUTO) { this.time.timeScale = 4; this.tweens.timeScale = 4; this.anims.globalTimeScale = 4; }
       this.keyHandler = null; this.clickHandler = null;
@@ -115,13 +127,15 @@
         const d = HEROES[k];
         this.fam[k] = { hp: d.hp, mp: MP[k], rust: 0, pouch: Object.fromEntries(d.metals.map((m) => [m, 2])) };
       }
+      for (const [m, n] of Object.entries(data.bonus || {})) for (const k of PARTY) if (m in this.fam[k].pouch) this.fam[k].pouch[m] += n;
       this.heroes = PARTY.map((k) => this.makeHero(k));
       this.enemies = [];
       this.buildHud();
       this.banner = this.add.text(W / 2, 106, '', { fontFamily: FONT, fontSize: 30, color: '#fff3d6', backgroundColor: '#000000aa', padding: { x: 22, y: 8 } })
         .setOrigin(0.5).setDepth(1500).setVisible(false);
       this.music = null;
-      this.runChapter(START_STEP).catch((e) => { console.error(String(e && e.stack || e)); });
+      window.__scene = 'Game';
+      this.runChapter(data.step !== undefined ? data.step : START_STEP).catch((e) => { console.error(String(e && e.stack || e)); });
     }
 
     // ---------- helpers
@@ -364,13 +378,14 @@
         const more = this.add.text(W - 140, 150, '▼', { fontFamily: SERIF, fontSize: 18, color: '#ffd080' }).setOrigin(1);
         this.tweens.add({ targets: more, alpha: 0.2, duration: 500, yoyo: true, repeat: -1 });
         c.add([g, name, body, more]);
-        const bossVis = this.bossBar.visible; this.bossBar.setVisible(false);
+        c.setScrollFactor(0); c.list.forEach((o) => o.setScrollFactor(0));
+        const bossVis = this.bossBar ? this.bossBar.visible : false; if (this.bossBar) this.bossBar.setVisible(false);
         let i = -1, typing = null, full = '';
         const next = () => {
           if (typing) { typing.remove(); typing = null; body.setText(full); return; }
           i++;
           if (i >= lines.length) {
-            this.keyHandler = null; this.clickHandler = null; c.destroy(); this.bossBar.setVisible(bossVis); resolve(); return;
+            this.keyHandler = null; this.clickHandler = null; c.destroy(); if (this.bossBar) this.bossBar.setVisible(bossVis); resolve(); return;
           }
           const [who, text] = lines[i];
           const hero = HEROES[who];
@@ -379,7 +394,7 @@
           full = text; let n = 0; body.setText('');
           typing = this.time.addEvent({ delay: 28, repeat: text.length - 1, callback: () => { n++; body.setText(text.slice(0, n)); if (n >= text.length) typing = null; } });
           const hu = this.heroes.find((h) => h.key === who);
-          if (hu && !hu.down) this.tweens.add({ targets: hu.spr, y: hu.spr.y - 14, duration: 120, yoyo: true, ease: 'Quad.out' });
+          if (hu && !hu.down && !this.noHop) this.tweens.add({ targets: hu.spr, y: hu.spr.y - 14, duration: 120, yoyo: true, ease: 'Quad.out' });
           if (AUTO) this.time.delayedCall(60, () => { if (typing) { typing.remove(); typing = null; } next(); });
         };
         this.keyHandler = (code) => { if (['Enter', 'Space', 'KeyZ', 'Escape', 'KeyX'].includes(code)) next(); };
@@ -1052,11 +1067,13 @@
     }
   }
 
+  window.EMBER = { W, H, FONT, SERIF, ambient, Game, AUTO, MAN: null };
+
   window.addEventListener('load', () => {
     const start = () => (window.__game = new Phaser.Game({
       type: Phaser.AUTO, width: W, height: H, parent: 'game', backgroundColor: '#000000', pixelArt: true,
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      scene: [Boot, Title, Game],
+      scene: [Boot, Title, Game, ...(window.EMBER_SCENES || [])],
     }));
     if (document.fonts && document.fonts.load) {
       Promise.all([document.fonts.load('28px "LXGW WenKai TC"'), document.fonts.load('900 40px "Noto Serif TC"')]).finally(start);

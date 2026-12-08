@@ -64,10 +64,9 @@ const ENEMIES = {
 // A line is [who, text]; who: a hero key, null for narration, or any other name.
 const CHAPTER = [
   { bg: 'village', say: [
-    [null, '灰風鎮，入夜。帝國的收爐官就要來了。'],
-    ['jeff', '東西都帶了嗎？我們走礦坑舊道，天亮前出山。'],
-    ['erin', '藥、乾糧、金屬囊……Jasper，你口袋裡那一包是什麼？'],
-    ['jasper', '零件！還有一顆鏽銅糖，留著肚子餓的時候吃。'],
+    [null, '礦坑口外。一家人正要走進舊道。'],
+    ['erin', '金屬囊、乾糧、藥……都帶了。Jasper，你口袋裡鼓鼓的是什麼？'],
+    ['jasper', '零件！還有阿嬤給的鏽銅糖，留著肚子餓的時候吃。'],
     ['josh', '那不是糖啦！就是你吃了那個，青蛙才會跳起來，我們才會被發現的！'],
     ['jasper', '……可是牠跳起來很帥啊。'],
     ['jeff', '好了好了。記住：金屬一次只吃一片，燒完要休息。燒過頭，身上會長鏽。'],

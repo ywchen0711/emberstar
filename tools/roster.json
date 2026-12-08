@@ -320,11 +320,40 @@
  "music": {
   "battle": "e08801dd-f17d-4829-9144-446950c193fc",
   "boss": "35290526-3daf-4d09-a98e-62ecf9649e7a",
-  "victory": "131c4d59-c8a0-420d-a426-3be7d4643ea6"
+  "victory": "131c4d59-c8a0-420d-a426-3be7d4643ea6",
+  "town": "e8f56a6a-379b-4d73-a646-184e8a5fe361",
+  "prologue": "ccaa20b1-e2b5-4b03-9c04-3c229668b549"
  },
  "backdrops": {
   "village": "1e4d2115-5f68-4369-8979-65017b386da1",
   "mine": "11c7dd14-1e5a-4373-804f-fe51160760b6",
-  "furnace": "6aa7220b-0f77-4ae6-af07-30f184f67f8c"
+  "furnace": "6aa7220b-0f77-4ae6-af07-30f184f67f8c",
+  "town": "7877770e-d7ca-43f1-9e47-f0eb91caa150",
+  "pr_star": "472e2d28-39b8-4b8d-aa0c-77f2dccca6db",
+  "pr_crater": "1933f4cf-b8c1-43ab-8b6b-6715ada54043",
+  "pr_tower": "e2fec5ba-8f27-4f24-89f0-ca2cb4725924",
+  "pr_home": "1b793a3d-5e68-4c61-8c55-3d26bb05f5d8"
+ },
+ "npcs": {
+  "glenn": [
+   "葛倫",
+   "3cd8d4fb-5ee4-489c-92f1-d6a90f042a18"
+  ],
+  "granny": [
+   "糖果阿嬤",
+   "ff967d39-2b41-4037-bdf8-3fea64eb189a"
+  ],
+  "lily": [
+   "小莉",
+   "36263347-034b-48f0-b3a9-ef9d6bcdd304"
+  ],
+  "patrol": [
+   "帝國巡查兵",
+   "60fad6a2-cede-4e9c-a631-b8fc86c606f6"
+  ],
+  "lan": [
+   "阿蘭",
+   "362af87e-7a51-4520-b210-51ce591d7789"
+  ]
  }
 }
