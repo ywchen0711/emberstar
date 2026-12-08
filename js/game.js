@@ -4,7 +4,6 @@
   const W = 1376, H = 768, BG_SCALE = 2, PANEL_Y = 618;
   const Q = new URLSearchParams(location.search);
   const AUTO = Q.has('auto');                       // test mode: plays itself, fast
-  const START_STEP = parseInt(Q.get('step') || '0', 10);
   const FONT = '"LXGW WenKai TC", "Noto Serif TC", serif';
   const SERIF = '"Noto Serif TC", serif';
   // summons stand in the open ground in front of the family, facing the enemies
@@ -43,7 +42,7 @@
         }
         for (const k of Object.keys(MAN.npcs)) this.load.spritesheet(`n_${k}_rot`, `assets/npcs/${k}_rot.png`, { frameWidth: 64, frameHeight: 64 });
       });
-      for (const b of ['village', 'mine', 'furnace', 'town']) this.load.image(`bg_${b}`, `assets/bg/${b}.png`);
+      for (const b of ['village', 'mine', 'furnace', 'town', 'map_mine1', 'map_mine2']) this.load.image(`bg_${b}`, `assets/bg/${b}.png`);
       for (const b of ['star', 'crater', 'tower', 'home']) this.load.image(`pr_${b}`, `assets/bg/pr_${b}.png`);
       for (const m of ['battle', 'boss', 'victory', 'town', 'prologue']) this.load.audio(`mu_${m}`, `assets/audio/${m}.mp3`);
       for (const s of ['hit', 'quake', 'heal', 'light', 'ice', 'summon', 'burn', 'enemydie', 'cursor', 'claw', 'vial', 'combo']) this.load.audio(`s_${s}`, `assets/sfx/${s}.mp3`);
@@ -71,8 +70,8 @@
         }
       }
       window.EMBER.MAN = MAN;
-      const want = Q.get('scene');
-      this.scene.start(want || (Q.has('step') ? 'Game' : 'Title'));
+      const want = Q.get('map');   // test: ?map=town|mine1|mine2 starts on that map
+      this.scene.start(want ? 'Field' : 'Title', want ? { map: want } : undefined);
     }
   }
 
@@ -93,7 +92,7 @@
       const go = this.add.text(380, 470, '按任意鍵　或　點一下開始', { fontFamily: FONT, fontSize: 28, color: '#fff3d6' }).setOrigin(0.5).setDepth(950);
       this.tweens.add({ targets: go, alpha: 0.25, duration: 800, yoyo: true, repeat: -1 });
       this.add.text(380, 700, '方向鍵／滑鼠 選擇　Enter 確定　Esc 返回', { fontFamily: FONT, fontSize: 20, color: '#c9b9a0' }).setOrigin(0.5).setDepth(950);
-      const start = () => { this.sound.play('s_cursor'); this.cameras.main.fadeOut(500, 0, 0, 0); this.time.delayedCall(520, () => this.scene.start(this.scene.manager.keys.Prologue ? 'Prologue' : 'Town')); };
+      const start = () => { this.sound.play('s_cursor'); window.EMBER.fam = null; window.EMBER.flags = {}; window.EMBER.tipShown = false; this.cameras.main.fadeOut(500, 0, 0, 0); this.time.delayedCall(520, () => this.scene.start('Prologue')); };
       this.input.keyboard.once('keydown', start);
       this.input.once('pointerdown', start);
       if (AUTO) this.time.delayedCall(500, start);
@@ -123,13 +122,8 @@
       this.add.image(0, 0, 'vignette').setOrigin(0).setDepth(880).setAlpha(0.8);
       this.ambientColor = { village: 0xc8b8a8, mine: 0xffa050, furnace: 0xff5a20 };
       this.amb = ambient(this, 0xc8b8a8);
-      // family state that carries between battles
-      this.fam = {};
-      for (const k of PARTY) {
-        const d = HEROES[k];
-        this.fam[k] = { hp: d.hp, mp: MP[k], rust: 0, pouch: Object.fromEntries(d.metals.map((m) => [m, 2])) };
-      }
-      for (const [m, n] of Object.entries(data.bonus || {})) for (const k of PARTY) if (m in this.fam[k].pouch) this.fam[k].pouch[m] += n;
+      // family state carries between battles and the map (window.EMBER.party)
+      this.fam = party();
       this.heroes = PARTY.map((k) => this.makeHero(k));
       this.enemies = [];
       this.buildHud();
@@ -137,7 +131,7 @@
         .setOrigin(0.5).setDepth(1500).setVisible(false);
       this.music = null;
       window.__scene = 'Game';
-      this.runChapter(data.step !== undefined ? data.step : START_STEP).catch((e) => { console.error(String(e && e.stack || e)); });
+      this.runBattle(data).catch((e) => { console.error(String(e && e.stack || e)); });
     }
 
     // ---------- helpers
@@ -405,40 +399,18 @@
       });
     }
 
-    // ---------- chapter flow
-    async runChapter(from) {
-      this.playMusic('battle');
-      this.music.setVolume(0);
-      for (let s = from; s < CHAPTER.length; s++) {
-        const step = CHAPTER[s];
-        window.__step = s;
-        if (step.bg && !step.battle) this.setBg(step.bg);
-        if (step.say) {
-          if (s === from || CHAPTER[s - 1].battle) this.playMusic(step.bg === 'furnace' ? 'boss' : 'battle');
-          if (this.music) this.tweens.add({ targets: this.music, volume: step.end ? 0 : 0.16, duration: 800 });
-          await this.say(step.say);
-        }
-        if (step.rest) await this.rest();
-        if (step.battle) {
-          let res;
-          do { res = await this.battle(step.battle, step.tip && !this.tipShown); this.tipShown = true; } while (res === 'retry');
-        }
-        if (step.end) await this.ending();
-      }
-    }
-
-    async rest() {
-      for (const h of this.heroes) {
-        if (h.down) this.revive(h, 0.35);
-        h.hp = Math.min(h.maxHp, h.hp + h.maxHp * 0.5);
-        h.mp = Math.min(h.maxMp, h.mp + Math.ceil(h.maxMp * 0.5));
-        h.rust = Math.max(0, h.rust - 3);
-        this.healFx(h);
-      }
-      for (const k of PARTY) for (const m of HEROES[k].metals) this.fam[k].pouch[m] = Math.min(3, this.fam[k].pouch[m] + 1);
-      this.sfx('heal', 0.5);
-      this.showBanner('休息片刻：全家回復，金屬囊各補 1 片', 1600);
-      await this.wait(1200);
+    // ---------- one battle, called from the map (Field); hands the result back when done
+    async runBattle(data) {
+      const E = window.EMBER;
+      let res;
+      do { res = await this.battle(data.battle, !!data.battle.tip && !E.tipShown); E.tipShown = true; } while (res === 'retry');
+      E.fam = this.fam;
+      if (this.music) this.tweens.add({ targets: this.music, volume: 0, duration: 450 });
+      this.cameras.main.fadeOut(500, 0, 0, 0);
+      await this.wait(520);
+      if (this.music) this.music.stop();
+      this.scene.wake(data.from || 'Field', { result: res });
+      this.scene.stop();
     }
 
     revive(h, frac) {
@@ -1028,16 +1000,17 @@
       this.playMusic('victory');
       for (const h of this.aliveHeroes()) { this.stopAura(h); h.spr.play(`${h.key}_victory`); }
       this.showBanner('戰鬥勝利！', 0);
-      await this.waitClick(AUTO ? 300 : 2400);
+      await this.waitClick(AUTO ? 300 : 1800);
       this.banner.setVisible(false);
       for (const h of this.aliveHeroes()) h.spr.play(`${h.key}_idle`);
     }
-    waitClick(minMs) {
+    waitClick(ms) {
       return new Promise((resolve) => {
-        this.time.delayedCall(minMs, () => {
-          if (AUTO) return resolve();
-          const t = this.add.text(W / 2, 120, '（點一下或按 Enter 繼續）', { fontFamily: FONT, fontSize: 20, color: '#d8cdb8' }).setOrigin(0.5).setDepth(1500);
-          const done = () => { this.keyHandler = null; this.clickHandler = null; t.destroy(); resolve(); };
+        let over = false;
+        const done = () => { if (over) return; over = true; this.keyHandler = null; this.clickHandler = null; resolve(); };
+        this.time.delayedCall(ms, done);
+        this.time.delayedCall(Math.min(500, ms), () => {
+          if (over) return;
           this.keyHandler = (c) => { if (c === 'Enter' || c === 'Space' || c === 'KeyZ') done(); };
           this.clickHandler = done;
         });
@@ -1054,22 +1027,22 @@
       return 'retry';
     }
 
-    async ending() {
-      this.hud.setVisible(false);
-      this.playMusic('victory');
-      const dim = this.add.rectangle(0, 0, W, H, 0x000000, 0).setOrigin(0).setDepth(1900);
-      await this.tw({ targets: dim, fillAlpha: 0.75, duration: 1200 });
-      const t1 = this.add.text(W / 2, H / 2 - 50, '燼星之子', { fontFamily: SERIF, fontSize: 84, fontStyle: '900', color: '#ffe2a8', stroke: '#3a1408', strokeThickness: 8 }).setOrigin(0.5).setDepth(1950).setAlpha(0);
-      const t2 = this.add.text(W / 2, H / 2 + 50, '第一章　灰風鎮（試玩）　完', { fontFamily: SERIF, fontSize: 30, color: '#f3e3c3' }).setOrigin(0.5).setDepth(1950).setAlpha(0);
-      const t3 = this.add.text(W / 2, H / 2 + 110, '一家人的旅程，才剛開始。', { fontFamily: FONT, fontSize: 24, color: '#d8cdb8' }).setOrigin(0.5).setDepth(1950).setAlpha(0);
-      await this.tw({ targets: [t1, t2, t3], alpha: 1, duration: 1200 });
-      window.__ended = true;
-      await this.waitClick(AUTO ? 200 : 2500);
-      if (!AUTO) this.scene.start('Title');
-    }
   }
 
-  window.EMBER = { W, H, FONT, SERIF, ambient, Game, AUTO, MAN: null };
+  // the family's hp / mp / rust / metal pouches, shared by every scene
+  function party() {
+    const E = window.EMBER;
+    if (!E.fam) {
+      E.fam = {};
+      for (const k of PARTY) {
+        const d = HEROES[k];
+        E.fam[k] = { hp: d.hp, mp: MP[k], rust: 0, pouch: Object.fromEntries(d.metals.map((m) => [m, 2])) };
+      }
+    }
+    return E.fam;
+  }
+
+  window.EMBER = { W, H, FONT, SERIF, ambient, Game, AUTO, MAN: null, party, MP };
 
   window.addEventListener('load', () => {
     const start = () => (window.__game = new Phaser.Game({

@@ -31,7 +31,7 @@ await page.goto(`http://local.test/index.html?${query}`);
 const t0 = Date.now(); let n = 0, last = -1;
 while ((Date.now() - t0) / 1000 < secs) {
   await new Promise((r) => setTimeout(r, 3000));
-  const st = await page.evaluate(() => ({ step: (window.__scene||'') + ':' + window.__step, ended: !!window.__ended }));
+  const st = await page.evaluate(() => ({ step: (window.__scene||'') + ':' + (window.__map||''), ended: !!window.__ended }));
   if (st.step !== last) { console.log(`t=${((Date.now() - t0) / 1000).toFixed(0)}s step ${st.step}`); last = st.step; }
   await page.screenshot({ path: path.join(out, `s${String(n++).padStart(3, '0')}.png`) });
   if (st.ended) { console.log('ENDED'); break; }

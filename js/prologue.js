@@ -181,7 +181,7 @@
       this.over = true;
       this.tweens.add({ targets: this.music, volume: 0, duration: 1200 });
       this.cameras.main.fadeOut(1200, 0, 0, 0);
-      this.time.delayedCall(1250, () => { this.music.stop(); this.scene.start('Town'); });
+      this.time.delayedCall(1250, () => { this.music.stop(); this.scene.start('Field', { map: 'town' }); });
     }
   }
 

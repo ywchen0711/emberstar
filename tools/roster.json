@@ -332,7 +332,9 @@
   "pr_star": "472e2d28-39b8-4b8d-aa0c-77f2dccca6db",
   "pr_crater": "1933f4cf-b8c1-43ab-8b6b-6715ada54043",
   "pr_tower": "e2fec5ba-8f27-4f24-89f0-ca2cb4725924",
-  "pr_home": "1b793a3d-5e68-4c61-8c55-3d26bb05f5d8"
+  "pr_home": "1b793a3d-5e68-4c61-8c55-3d26bb05f5d8",
+  "map_mine1": "dba7fc81-e2c0-4f22-8445-b74a35bedcef",
+  "map_mine2": "b3725a8b-4c1c-4c1f-8ba6-d34257238cdf"
  },
  "npcs": {
   "glenn": [
