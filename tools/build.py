@@ -40,13 +40,15 @@ for name, i in R.get('items', {}).items():
 # exploration: hero walk strips (one per direction) and 8-direction stills for heroes and NPCs
 DIRS = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north', 'north-east']
 man['walk'] = {}
+HC = 96   # hero walk/standing frames: 96px, feet at y=86 (see prep_walk.py)
 for k in R['heroes']:
-    rot = Image.new('RGBA', (64 * 8, 64))
+    rot = Image.new('RGBA', (HC * 8, HC))
     for i, d in enumerate(DIRS):
-        rot.paste(Image.open(f'art/heroes/{k}/{d}.png').convert('RGBA'), (i * 64, 0))
+        st = Image.open(f'art/heroes/{k}/{d}.png').convert('RGBA')
+        rot.alpha_composite(st, (i * HC + (HC - st.width) // 2, 86 - st.getchannel('A').getbbox()[3]))
         fs = sorted(f for f in os.listdir(f'art/heroes/{k}/walk') if f.startswith(d + '_'))
-        strip = Image.new('RGBA', (64 * len(fs), 64))
-        for j, f in enumerate(fs): strip.paste(Image.open(f'art/heroes/{k}/walk/{f}').convert('RGBA'), (j * 64, 0))
+        strip = Image.new('RGBA', (HC * len(fs), HC))
+        for j, f in enumerate(fs): strip.paste(Image.open(f'art/heroes/{k}/walk/{f}').convert('RGBA'), (j * HC, 0))
         strip.save(f'assets/walk/{k}_{d}.png')
         man['walk'][k] = len(fs)
     rot.save(f'assets/walk/{k}_rot.png')

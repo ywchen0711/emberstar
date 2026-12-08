@@ -7,6 +7,8 @@
   const START_STEP = parseInt(Q.get('step') || '0', 10);
   const FONT = '"LXGW WenKai TC", "Noto Serif TC", serif';
   const SERIF = '"Noto Serif TC", serif';
+  // summons stand in the open ground in front of the family, facing the enemies
+  const FROG_POS = [858, 648], DOG_POS = [846, 500];
   const HERO_POS = { jeff: [990, 560], josh: [1105, 520], jasper: [1118, 606], erin: [1240, 560] };
   const SLOTS = [[400, 560], [255, 522], [300, 612], [530, 606]];
   const BOSS_SLOTS = [[330, 614], [585, 532], [600, 612]];
@@ -36,8 +38,8 @@
       });
       this.load.once('filecomplete-json-man', () => {
         for (const k of Object.keys(MAN.walk)) {
-          this.load.spritesheet(`w_${k}_rot`, `assets/walk/${k}_rot.png`, { frameWidth: 64, frameHeight: 64 });
-          for (const d of MAN.dirs) this.load.spritesheet(`w_${k}_${d}`, `assets/walk/${k}_${d}.png`, { frameWidth: 64, frameHeight: 64 });
+          this.load.spritesheet(`w_${k}_rot`, `assets/walk/${k}_rot.png`, { frameWidth: 96, frameHeight: 96 });
+          for (const d of MAN.dirs) this.load.spritesheet(`w_${k}_${d}`, `assets/walk/${k}_${d}.png`, { frameWidth: 96, frameHeight: 96 });
         }
         for (const k of Object.keys(MAN.npcs)) this.load.spritesheet(`n_${k}_rot`, `assets/npcs/${k}_rot.png`, { frameWidth: 64, frameHeight: 64 });
       });
@@ -852,7 +854,7 @@
         }
         case 'shadowbite': {
           const anim = this.playAnim(u, 'skill'); await this.wait(400);
-          const dog = this.dog || this.add.image(u.spr.x - 70, u.home.y, 'i_shadowdog').setOrigin(0.5, 0.9).setScale(2.6).setDepth(u.home.y - 1);
+          const dog = this.dog || this.add.image(DOG_POS[0], DOG_POS[1], 'i_shadowdog').setOrigin(0.5, 0.9).setScale(2.4).setFlipX(true).setDepth(DOG_POS[1]);
           const hx = dog.x, hy = dog.y;
           await this.tw({ targets: dog, x: t.spr.x + 80, y: t.slot[1], duration: 220, ease: 'Quad.in' });
           this.sfx('claw'); this.burst(C(t).x, C(t).y, 0x9a7cff, 20);
@@ -877,12 +879,12 @@
       this.startAura(u, m.color);
       if (metal === 'rustcopper') {
         this.sfx('summon');
-        this.frog = this.add.image(u.home.x - 100, u.home.y + 4, 'i_frog').setOrigin(0.5, 0.9).setScale(2).setDepth(u.home.y + 3).setAlpha(0);
+        this.frog = this.add.image(FROG_POS[0], FROG_POS[1], 'i_frog').setOrigin(0.5, 0.9).setScale(2).setDepth(FROG_POS[1]).setAlpha(0);
         this.tweens.add({ targets: this.frog, alpha: 1, y: '-=0', duration: 300 });
         this.frogBob = this.tweens.add({ targets: this.frog, y: this.frog.y - 8, duration: 360, yoyo: true, repeat: -1, ease: 'Quad.out' });
       }
       if (metal === 'nighttin') {
-        this.dog = this.add.image(u.home.x - 90, u.home.y - 40, 'i_shadowdog').setOrigin(0.5, 0.9).setScale(2.4).setDepth(u.home.y - 50).setAlpha(0);
+        this.dog = this.add.image(DOG_POS[0], DOG_POS[1], 'i_shadowdog').setOrigin(0.5, 0.9).setScale(2.4).setFlipX(true).setDepth(DOG_POS[1]).setAlpha(0);
         this.tweens.add({ targets: this.dog, alpha: 0.92, duration: 400 });
       }
       this.refreshHud(u);
