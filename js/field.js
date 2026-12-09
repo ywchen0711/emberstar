@@ -69,10 +69,11 @@
       this.npcs = (M.npcs || []).map((n) => {
         const spr = this.add.sprite(n.x * MS, n.y * MS, `n_${n.key}_rot`, S(n.dir)).setOrigin(0.5, 0.9).setScale(CS * (n.scale || 1)).setDepth(n.y * MS);
         spr.setInteractive({ useHandCursor: true });
-        return { ...n, x: n.x * MS, y: n.y * MS, spr, talked: 0, name: window.EMBER.MAN.npcs[n.key] };
+        return { ...n, x: n.x * MS, y: n.y * MS, spr, talked: this.flags[`seen_${this.mapKey}_${n.key}`] ? 1 : 0, name: window.EMBER.MAN.npcs[n.key] };
       });
       for (const n of this.npcs) this.blocks.push(new Phaser.Geom.Rectangle(n.x - 22, n.y - 18, 44, 26));
-      this.spots = (M.spots || []).map((t) => ({ ...t, x: t.x * MS, y: t.y * MS, talked: 0 }));
+      this.spots = (M.spots || []).map((t) => ({ ...t, x: t.x * MS, y: t.y * MS, talked: this.flags[`seen_${this.mapKey}_${t.key}`] ? 1 : 0 }));
+      this.refreshMarks();
       for (const t of this.spots) if (t.rest) this.restGlow(t);
       this.props = {};
       for (const pr of M.props || []) {
@@ -108,7 +109,12 @@
 
     // ---------- helpers
     wait(ms) { return new Promise((r) => this.time.delayedCall(ms, r)); }
-    setGoal(t) { this.goal.setText(t).setVisible(!!t); }
+    setGoal(t) { this.goal.setText(t).setVisible(!!t); this.refreshMarks(); }
+    // the ！ shows only over people and spots with something new: never checked, or a new line since
+    sigOf(t) { try { const L = t.talk.call(this, !t.talked); return L && L.lines && L.lines[0] ? L.lines[0][1] : ''; } catch (e) { return ''; } }
+    refreshMarks() {
+      for (const t of this.things()) t.fresh = !t.talked || this.sigOf(t) !== this.flags[`sig_${this.mapKey}_${t.key}`];
+    }
     things() { return [...this.npcs, ...this.spots]; }
     nearest(r) {
       const p = this.lead.spr;
@@ -200,7 +206,7 @@
       this.lead.moving = moved;
       this.animate(true);
       const n = this.nearest(120);
-      if (n) this.prompt.setPosition(n.x, n.y - (n.spr ? 130 : 90)).setVisible(true); else this.prompt.setVisible(false);
+      if (n && n.fresh) this.prompt.setPosition(n.x, n.y - (n.spr ? 130 : 90)).setVisible(true); else this.prompt.setVisible(false);
       if (!this.busy) this.checkZones();
     }
 
@@ -275,6 +281,8 @@
       if (L.after) await L.after.call(this);
       if (n.rest) await this.rest();
       if (restore && !n.stay) restore();
+      this.flags[`seen_${this.mapKey}_${n.key}`] = 1;
+      this.flags[`sig_${this.mapKey}_${n.key}`] = this.sigOf(n);
       this.setGoal(this.M.goal ? this.M.goal.call(this) : '');
       this.busy = false;
     }
