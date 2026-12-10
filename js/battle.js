@@ -149,6 +149,8 @@
       case 'puppet': return (!e.st.brk && (e.st.rust || 0) < 3) ? '發條裝甲：破甲或鏽蝕 3 層' : '';
       case 'inkwolf': return e.hide ? '躲進墨夜：用星標記找出牠' : '';
       case 'letters': return e.st.brk ? '' : '信紙護身：魔法減半，鐵能破';
+      case 'cage': return (!e.st.brk && (e.st.rust || 0) < 2) ? '鐵籠裝甲：破甲或鏽蝕 2 層' : '';
+      case 'bound': return '金屬入骨：只有全家的合體技救得回他';
       case 'vahl': return (e.adapt || []).length ? `適應了 ${e.adapt.map((m) => METALS[m].name).join('、')}` : '';
       default: return '';
     }
@@ -323,7 +325,7 @@
         await this.doLink(u, fn.lnk, t); break;
       }
       if (fn === 'combo') {
-        const list = COMBOS.filter((x) => x.ch <= E.ch);
+        const list = COMBOS.filter((x) => x.ch <= E.ch && (x.id !== 'emberchild' || (E.flags || {}).emberchild));
         const ci = list.length === 1 ? 0 : await this.choose(list.map((x) => ({ label: x.name, desc: x.desc })), { cancel: true, title: '合體技' });
         if (ci < 0) continue;
         await this.doCombo(u, list[ci]); break;
@@ -472,6 +474,9 @@
       case 'puppet': return !e.st.brk && (e.st.rust || 0) < 3 ? 0.4 : 1;
       case 'inkwolf': return e.hide && !e.st.mark ? 0 : 1;
       case 'letters': return !o.phys && !e.st.brk ? 0.5 : 1;
+      case 'cage': return !e.st.brk && (e.st.rust || 0) < 2 ? 0.5 : 1;
+      // only the family's combo (which skips this) really reaches him; the random test player gets a softer wall
+      case 'bound': return AUTO ? 0.6 : 0.15;
       default: return 1;
     }
   };

@@ -267,5 +267,7 @@ const ENEMIES = {
   crossbowman:  EN('帝國弩手', 31, { atk: 1.1, weak: ['nighttin', 'moonbismuth'], moves: [['鐵弩', 'hit', 1.4, 3], ['連射', 'multi', 0.65, 2], ['收爐令', 'kids', 1.0, 1]] }),
   meteor_shard: EN('隕星碎片', 33, { fly: 30, weak: ['moonbismuth', 'mossgold'], res: ['starsilver', 'emberiron'], moves: [['燼光', 'all', 0.85, 2], ['碎裂', 'hit', 1.5, 2]] }),
   smoke_wraith: EN('煙魂', 30, { fly: 30, hp: 0.9, spd: 1.3, weak: ['frostnickel', 'starsilver'], res: ['nighttin'], moves: [['濃煙', 'blind', 0.7, 2], ['嗆', 'all', 0.7, 2]] }),
+  cage_walker:  EN('收爐巨車', 30, { boss: true, hp: 0.8, scale: 2.8, weak: ['rustcopper', 'thundercobalt'], res: ['emberiron', 'frostnickel'], mech: 'cage', moves: [['鐵爪抓', 'hit', 1.6, 3], ['收爐令', 'kids', 1.3, 2], ['蒸氣噴', 'all', 0.85, 2], ['放出衛兵', 'summon', 0, 1, 'furnace_warden']] }),
+  vahl_bound:   EN('金屬入骨的瓦爾', 35, { boss: true, hp: 0.75, scale: 2.9, mech: 'bound', moves: [['鐵爪', 'hit', 1.6, 3], ['燼晶爆', 'all', 0.95, 2], ['金屬在哭', 'rust', 1.1, 2]] }),
   vahl:         EN('收爐官・瓦爾', 34, { boss: true, hp: 1.0, scale: 2.8, mech: 'vahl', moves: [['鐵冠拳', 'hit', 1.8, 3], ['收爐令', 'kids', 1.4, 2], ['熔鑄', 'all', 1.0, 2], ['強燒', 'buff', 0, 1]] }),
 };

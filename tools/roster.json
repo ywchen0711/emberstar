@@ -329,7 +329,10 @@
   "tears": "cf011c35-628d-4a7e-aeae-212f3b58f7bc",
   "snow": "c3edbe05-1aff-4d9c-8a41-d3ec80ed2516",
   "post": "9b543148-f32c-4a15-aca6-40efc6fd08cd",
-  "hunt": "122ad176-8218-4bf4-a9c0-f5ab573e2fab"
+  "hunt": "122ad176-8218-4bf4-a9c0-f5ab573e2fab",
+  "crater": "5dfc41f9-070c-43aa-8fa1-4037e17bf53e",
+  "vahl": "c849f180-1941-4aff-829a-dbe2b1699fc0",
+  "dawn": "6f457f76-5275-47d8-b49d-09149143492f"
  },
  "backdrops": {
   "village": "1e4d2115-5f68-4369-8979-65017b386da1",
@@ -356,7 +359,10 @@
   "palace": "9ae0f81b-8b3e-4b10-89b3-080df3d588ce",
   "forest": "b7c54ff5-69c1-47e0-9553-dd73c6c227ae",
   "station": "9a83dfa4-fecc-4f47-9837-337bcdd8def9",
-  "deep": "d6790b34-b78c-4b00-bc1f-89d174e30182"
+  "deep": "d6790b34-b78c-4b00-bc1f-89d174e30182",
+  "crater": "b5aed515-b010-4fd6-b5ee-da0f0883293d",
+  "outpost": "8cdb14a4-1080-4aa8-a1c9-52311dd4d09a",
+  "tower": "3c14dc8a-3613-4754-a2b5-48bcf5b420ef"
  },
  "npcs": {
   "glenn": [
@@ -413,7 +419,10 @@
   "ghostmom": "37858f0f-8187-4498-b7f0-72592f1c1fa8",
   "ghostdad": "fdcc45fb-cda5-4d28-96f5-b743529654bc",
   "woodcutter": "d5572442-7d6d-4282-9ec4-88c7bd3cf81e",
-  "mailcat": "25777e70-10d7-4765-b48b-9b55ecbb94e8"
+  "mailcat": "25777e70-10d7-4765-b48b-9b55ecbb94e8",
+  "deserter": "bb1010b8-a78f-4f59-bd89-b64f0b579774",
+  "refugee": "6cb1075a-1b2e-4d9c-91e6-e2cb6558920d",
+  "cagekid": "76f230e2-862b-402e-a69b-463088c9678e"
  },
  "walk_v3": {
   "jeff": "2c33af22-a809-46c6-a066-06ea16832e2d",
@@ -426,6 +435,10 @@
  "maps": {
   "map_forest": "1707b7ed-cfde-4605-8d96-3d9b87bf69b0",
   "map_station": "94b090ad-0dcb-4c21-ad4d-80213c3b21f1",
-  "map_deep": "42a0990d-0b43-40b9-9fe6-f3e4cbcacc95"
- }
+  "map_deep": "42a0990d-0b43-40b9-9fe6-f3e4cbcacc95",
+  "map_crater": "4694d9de-838d-42e3-add0-6194f93cbbed",
+  "map_outpost": "4993538d-070c-4665-9882-d5cc7ac66102",
+  "map_cliff": "b6a7a4f3-26e2-4302-a5ab-cfe73c2856a6"
+ },
+ "bosses_batch_d": "963b9f52-2d74-4fda-a630-0eb5b4854709"
 }
