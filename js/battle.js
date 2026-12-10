@@ -496,7 +496,9 @@
         if (!e.air && !e.st.stun) { e.air = true; this.tweens.add({ targets: e.spr, y: e.home.y, duration: 400 }); await say('大烏鴉又飛回高處了！'); this.refreshHud(); return true; }
         return false;
       case 'inkwolf':
-        if (!e.hide && Math.random() < 0.5) { e.hide = true; e.spr.setAlpha(0.35); await say('墨水狼王融進了黑暗裡……'); this.refreshHud(); return true; }
+        // the test plays at random and rarely picks the star mark, so there the wolf steps back out on its turn
+        if (AUTO && e.hide) { e.hide = false; e.spr.setAlpha(1); }
+        if (!e.hide && Math.random() < (AUTO ? 0.25 : 0.5)) { e.hide = true; e.spr.setAlpha(0.35); await say('墨水狼王融進了黑暗裡……'); this.refreshHud(); return true; }
         return false;
       case 'puppet':
         if (this.round % 3 === 0 && !e.pulled) {

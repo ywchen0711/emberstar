@@ -14,8 +14,8 @@
   const FPS = { idle: 6, attack: 14, skill: 12, burn: 10, hurt: 14, knockback: 12, victory: 10, down: 10 };
   let MAN = null;
   // every backdrop / map picture and every music track the game loads
-  const BGS = ['village', 'mine', 'furnace', 'town', 'map_mine1', 'map_mine2', 'wheat', 'mill', 'mossfield', 'map_farm', 'map_wheat', 'map_mill', 'city', 'roof', 'palace', 'map_city', 'map_roof', 'map_palace'];
-  const MUSIC = ['battle', 'boss', 'victory', 'town', 'prologue', 'farm', 'tears', 'city', 'lullaby'];
+  const BGS = ['village', 'mine', 'furnace', 'town', 'map_mine1', 'map_mine2', 'wheat', 'mill', 'mossfield', 'map_farm', 'map_wheat', 'map_mill', 'city', 'roof', 'palace', 'map_city', 'map_roof', 'map_palace', 'forest', 'station', 'deep', 'map_forest', 'map_station', 'map_deep'];
+  const MUSIC = ['battle', 'boss', 'victory', 'town', 'prologue', 'farm', 'tears', 'city', 'lullaby', 'snow', 'post', 'hunt'];
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -145,7 +145,7 @@
       this.input.on('pointerdown', (p, over) => this.clickHandler && this.clickHandler(p, over));
       this.bg = this.add.image(0, 0, 'bg_village').setOrigin(0).setScale(BG_SCALE).setDepth(0);
       this.add.image(0, 0, 'vignette').setOrigin(0).setDepth(880).setAlpha(0.8);
-      this.ambientColor = { village: 0xc8b8a8, mine: 0xffa050, furnace: 0xff5a20, wheat: 0xffe0a0, mill: 0xffd8a0, mossfield: 0xa8f070, city: 0xd8a8ff, roof: 0xffc8a0, palace: 0xe0c090 };
+      this.ambientColor = { village: 0xc8b8a8, mine: 0xffa050, furnace: 0xff5a20, wheat: 0xffe0a0, mill: 0xffd8a0, mossfield: 0xa8f070, city: 0xd8a8ff, roof: 0xffc8a0, palace: 0xe0c090, forest: 0xc8d8ff, station: 0xffd0a0, deep: 0x98b0ff };
       this.amb = ambient(this, 0xc8b8a8);
       // family state carries between battles and the map (window.EMBER.party)
       this.fam = window.EMBER.party();

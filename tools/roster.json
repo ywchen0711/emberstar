@@ -326,7 +326,10 @@
   "city": "5850406e-aea4-4fed-b3d2-0faa4ebaead0",
   "lullaby": "3272cb33-a5bc-4ca9-96ff-cc9b066ddfd1",
   "farm": "cf1a149c-c830-4882-8b6c-4d396e7d83f7",
-  "tears": "cf011c35-628d-4a7e-aeae-212f3b58f7bc"
+  "tears": "cf011c35-628d-4a7e-aeae-212f3b58f7bc",
+  "snow": "c3edbe05-1aff-4d9c-8a41-d3ec80ed2516",
+  "post": "9b543148-f32c-4a15-aca6-40efc6fd08cd",
+  "hunt": "122ad176-8218-4bf4-a9c0-f5ab573e2fab"
  },
  "backdrops": {
   "village": "1e4d2115-5f68-4369-8979-65017b386da1",
@@ -350,7 +353,10 @@
   "map_palace": "eb52d518-9a86-485e-bddb-3631a12ee63e",
   "city": "11e8730b-8242-4eab-b01a-a42ce5038010",
   "roof": "c264d443-04ab-4324-9d97-a48dbc5fc863",
-  "palace": "9ae0f81b-8b3e-4b10-89b3-080df3d588ce"
+  "palace": "9ae0f81b-8b3e-4b10-89b3-080df3d588ce",
+  "forest": "b7c54ff5-69c1-47e0-9553-dd73c6c227ae",
+  "station": "9a83dfa4-fecc-4f47-9837-337bcdd8def9",
+  "deep": "d6790b34-b78c-4b00-bc1f-89d174e30182"
  },
  "npcs": {
   "glenn": [
@@ -401,7 +407,13 @@
   "ling": "aa57d9c1-9ac1-4cfa-80f4-9c787251b11a",
   "sugarman": "44a2b405-9a1f-4e8a-a477-48d7bec11a09",
   "hoot": "aa0075de-6231-40c5-8906-be65d76ed91c",
-  "ghost": "7acc1d79-9c9d-4421-abdc-f906663ea115"
+  "ghost": "7acc1d79-9c9d-4421-abdc-f906663ea115",
+  "littlevahl": "0f69e1b2-42ab-41c9-9a6b-51d3ae407e3e",
+  "littleerin": "4c630613-8914-4c4b-9879-7eabc72cb30f",
+  "ghostmom": "37858f0f-8187-4498-b7f0-72592f1c1fa8",
+  "ghostdad": "fdcc45fb-cda5-4d28-96f5-b743529654bc",
+  "woodcutter": "d5572442-7d6d-4282-9ec4-88c7bd3cf81e",
+  "mailcat": "25777e70-10d7-4765-b48b-9b55ecbb94e8"
  },
  "walk_v3": {
   "jeff": "2c33af22-a809-46c6-a066-06ea16832e2d",
@@ -409,5 +421,11 @@
   "josh": "9eb0bce6-3329-4989-ba34-3a71a5658596",
   "jasper": "64f13a15-ef6b-427f-a4f3-f263b7ec8775"
  },
- "monsters_batch_e": "accd1fb9-00ea-457b-8a24-83bcf80d8f68"
+ "monsters_batch_e": "accd1fb9-00ea-457b-8a24-83bcf80d8f68",
+ "monsters_batch_f": "e86eb553-515b-48c1-88a4-2f819712a5f5",
+ "maps": {
+  "map_forest": "1707b7ed-cfde-4605-8d96-3d9b87bf69b0",
+  "map_station": "94b090ad-0dcb-4c21-ad4d-80213c3b21f1",
+  "map_deep": "42a0990d-0b43-40b9-9fe6-f3e4cbcacc95"
+ }
 }
