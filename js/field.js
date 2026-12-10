@@ -66,7 +66,9 @@
       this.trail = [];
       for (let i = 0; i < 80; i++) this.trail.push({ x: sx * MS + back[0] * i * 3, y: sy * MS + back[1] * i * 3 });
 
-      this.npcs = (M.npcs || []).map((n) => {
+      this.npcs = (M.npcs || []).filter((n) => !n.when || n.when.call(this)).map((n0) => {
+        // an NPC can stand somewhere else as the story moves on: at() returns [x, y, dir]
+        const n = n0.at ? (([x, y, dir]) => ({ ...n0, x, y, dir }))(n0.at.call(this)) : n0;
         const spr = this.add.sprite(n.x * MS, n.y * MS, `n_${n.key}_rot`, S(n.dir)).setOrigin(0.5, 0.9).setScale(CS * (n.scale || 1)).setDepth(n.y * MS);
         spr.setInteractive({ useHandCursor: true });
         return { ...n, x: n.x * MS, y: n.y * MS, spr, talked: this.flags[`seen_${this.mapKey}_${n.key}`] ? 1 : 0, name: window.EMBER.MAN.npcs[n.key] };
@@ -543,6 +545,14 @@
         await this.say([[null, `${HEROES[k].name} 學會燒「${METALS[L[k]].name}」了！${got.length ? `　新招式：${got.join('、')}` : ''}`]]);
       }
       this.sound.play('s_combo', { volume: 0.5 });
+    }
+    // change the map music in the middle of a scene
+    setMusic(key, vol = 0.4) {
+      const old = this.music;
+      if (old && old.key === key) return;
+      if (old) this.tweens.add({ targets: old, volume: 0, duration: 900, onComplete: () => old.stop() });
+      this.music = this.sound.add(key, { loop: true, volume: 0 });
+      this.music.play(); this.tweens.add({ targets: this.music, volume: vol, duration: 1500 });
     }
     // exp handed out by story events (not battles)
     bonusExp(n) { const E = window.EMBER; for (const k of ORDER) E.gainExp(k, n); this.refreshStatus(); }

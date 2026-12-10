@@ -322,7 +322,11 @@
   "boss": "35290526-3daf-4d09-a98e-62ecf9649e7a",
   "victory": "131c4d59-c8a0-420d-a426-3be7d4643ea6",
   "town": "e8f56a6a-379b-4d73-a646-184e8a5fe361",
-  "prologue": "ccaa20b1-e2b5-4b03-9c04-3c229668b549"
+  "prologue": "ccaa20b1-e2b5-4b03-9c04-3c229668b549",
+  "city": "5850406e-aea4-4fed-b3d2-0faa4ebaead0",
+  "lullaby": "3272cb33-a5bc-4ca9-96ff-cc9b066ddfd1",
+  "farm": "cf1a149c-c830-4882-8b6c-4d396e7d83f7",
+  "tears": "cf011c35-628d-4a7e-aeae-212f3b58f7bc"
  },
  "backdrops": {
   "village": "1e4d2115-5f68-4369-8979-65017b386da1",
@@ -340,7 +344,13 @@
   "map_mill": "46db0c1d-1183-4a8f-9a71-c42858e47254",
   "wheat": "02e352c1-2c5d-4bc9-9f5f-dca16c38e989",
   "mill": "cc476ff1-82f6-4b5c-a9b3-6d0b1060c8b7",
-  "mossfield": "67ac447e-5f73-4b53-8b2e-15b955e8824a"
+  "mossfield": "67ac447e-5f73-4b53-8b2e-15b955e8824a",
+  "map_city": "6df3efad-81c8-431a-9ac6-24b4978ab54d",
+  "map_roof": "e0c02f0d-a82c-413c-90d2-39d6ab19b127",
+  "map_palace": "eb52d518-9a86-485e-bddb-3631a12ee63e",
+  "city": "11e8730b-8242-4eab-b01a-a42ce5038010",
+  "roof": "c264d443-04ab-4324-9d97-a48dbc5fc863",
+  "palace": "9ae0f81b-8b3e-4b10-89b3-080df3d588ce"
  },
  "npcs": {
   "glenn": [
@@ -382,12 +392,22 @@
   "fu": [
    "阿福",
    "f3f6e389-e6d0-4986-94fa-beb0fcedd063"
-  ]
+  ],
+  "dingdong": "fa63450c-423a-472d-be7e-82f96e915e96",
+  "teller": "19c26b62-4361-4873-bedf-8297f3a77bb6",
+  "kid": "ea844dfb-f42c-4d91-a9f3-3a03a0dacfd1",
+  "auntie": "6b7cd8d0-e82e-4b88-b113-13baeaf1963c",
+  "puppeteer": "a21e3063-abba-4c67-aa93-f57a4b13cbf2",
+  "ling": "aa57d9c1-9ac1-4cfa-80f4-9c787251b11a",
+  "sugarman": "44a2b405-9a1f-4e8a-a477-48d7bec11a09",
+  "hoot": "aa0075de-6231-40c5-8906-be65d76ed91c",
+  "ghost": "7acc1d79-9c9d-4421-abdc-f906663ea115"
  },
  "walk_v3": {
   "jeff": "2c33af22-a809-46c6-a066-06ea16832e2d",
   "erin": "7d04eba5-c8f5-42fd-abfa-241e538b866b",
   "josh": "9eb0bce6-3329-4989-ba34-3a71a5658596",
   "jasper": "64f13a15-ef6b-427f-a4f3-f263b7ec8775"
- }
+ },
+ "monsters_batch_e": "accd1fb9-00ea-457b-8a24-83bcf80d8f68"
 }

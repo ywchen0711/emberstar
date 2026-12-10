@@ -214,6 +214,14 @@ const ENEMIES = {
   music_box:    EN('走音八音盒', 17, { weak: ['emberiron', 'thundercobalt'], res: ['moonbismuth'], moves: [['走音曲', 'all', 0.65, 2], ['催眠旋律', 'sleep', 0.5, 2]] }),
   lanterns:     EN('紙燈籠群', 18, { fly: 30, hp: 0.9, weak: ['frostnickel', 'nighttin'], res: ['starsilver'], moves: [['燈火', 'all', 0.6, 2], ['燃燒', 'rust', 1.0, 1]] }),
   carousel_horse:EN('壞掉的旋轉木馬', 19, { hp: 1.4, spd: 1.3, weak: ['frostnickel', 'moonbismuth'], moves: [['衝撞', 'hit', 1.3, 2], ['轉圈圈', 'all', 0.7, 2]] }),
+  spin_top:     EN('陀螺兵', 14, { spd: 1.6, weak: ['rustcopper', 'nighttin'], moves: [['旋轉斬', 'multi', 0.6, 3], ['轉暈你', 'blind', 0.5, 1]] }),
+  tin_dog:      EN('發條鐵皮狗', 14, { spd: 1.3, weak: ['rustcopper', 'thundercobalt'], res: ['emberiron'], moves: [['鐵牙', 'hit', 1.2, 3], ['汪汪汪', 'all', 0.5, 1]] }),
+  shadow_puppet:EN('皮影將軍', 16, { weak: ['starsilver', 'emberiron'], res: ['nighttin'], moves: [['影刀', 'hit', 1.3, 2], ['燈後一閃', 'blind', 0.6, 1], ['戲台亂舞', 'multi', 0.6, 1]] }),
+  tumbler:      EN('不倒翁', 15, { hp: 1.5, def: 1.8, spd: 0.6, weak: ['thundercobalt', 'moonbismuth'], res: ['emberiron'], moves: [['搖搖撞', 'hit', 1.2, 2], ['站起來', 'heal', 0.25, 1]] }),
+  riddle_fox:   EN('燈謎狐', 17, { spd: 1.4, weak: ['starsilver', 'frostnickel'], res: ['moonbismuth'], moves: [['猜猜看', 'sleep', 0.5, 1], ['狐火', 'all', 0.65, 2], ['偷金屬', 'steal', 0, 1]] }),
+  sugar_dragon: EN('吹糖小龍', 16, { fly: 25, weak: ['emberiron', 'thundercobalt'], res: ['frostnickel'], moves: [['黏黏糖', 'hit', 1.1, 2], ['焦糖吐息', 'rust', 1.0, 2]] }),
+  kite_swallow: EN('紙鳶燕', 15, { fly: 40, hp: 0.8, spd: 1.8, weak: ['frostnickel', 'emberiron'], moves: [['俯衝', 'hit', 1.2, 2], ['風箏線', 'multi', 0.55, 2]] }),
+  ticket_imp:   EN('彩券小鬼', 13, { hp: 0.7, spd: 1.7, coins: 3, weak: ['starsilver', 'nighttin'], moves: [['撒紙花', 'blind', 0.5, 2], ['摸口袋', 'steal', 0, 1], ['頭獎！', 'hit', 1.4, 1]] }),
   lantern_dragon:EN('夜市紙龍燈', 18, { boss: true, hp: 0.65, fly: 20, scale: 2.7, weak: ['frostnickel', 'nighttin'], res: ['starsilver', 'emberiron'], mech: 'dragon', moves: [['龍火', 'all', 0.85, 3], ['紙龍咬', 'hit', 1.5, 2], ['燈籠分身', 'summon', 0, 1, 'lanterns']] }),
   puppet_king:  EN('發條傀儡王', 21, { boss: true, hp: 0.85, scale: 2.9, weak: ['starsilver', 'rustcopper'], res: ['moonbismuth'], mech: 'puppet', moves: [['操線', 'sleep', 0.6, 2], ['王之發條拳', 'hit', 1.7, 3], ['齒輪風暴', 'all', 0.9, 2], ['叫來士兵', 'summon', 0, 1, 'clock_soldier']] }),
 
@@ -225,6 +233,11 @@ const ENEMIES = {
   snowman:      EN('雪人守衛', 25, { hp: 1.5, atk: 1.1, weak: ['emberiron', 'mossgold'], res: ['frostnickel'], moves: [['雪球', 'all', 0.7, 2], ['大雪拳', 'hit', 1.4, 2]] }),
   photo_spirit: EN('褪色的照片精', 26, { fly: 30, weak: ['starsilver', 'moonbismuth'], res: ['nighttin'], moves: [['回憶閃光', 'blind', 0.6, 2], ['褪色', 'rust', 1.0, 2]] }),
   frost_owl:    EN('霜鎳貓頭鷹', 27, { fly: 40, spd: 1.5, weak: ['emberiron', 'thundercobalt'], res: ['frostnickel'], moves: [['冰羽', 'all', 0.7, 2], ['夜襲', 'hit', 1.3, 2]] }),
+  frost_hare:   EN('霜毛兔', 21, { spd: 1.8, hp: 0.8, weak: ['emberiron', 'thundercobalt'], res: ['frostnickel'], moves: [['冰兔踢', 'multi', 0.6, 3], ['雪花眼', 'blind', 0.5, 1]] }),
+  wax_seal:     EN('封蠟怪', 22, { hp: 1.3, weak: ['frostnickel', 'starsilver'], res: ['emberiron'], moves: [['封口', 'sleep', 0.5, 2], ['熱蠟', 'rust', 1.0, 2]] }),
+  stamp_bug:    EN('郵票蟲', 23, { def: 1.6, weak: ['emberiron', 'rustcopper'], moves: [['蓋章', 'hit', 1.3, 3], ['齒孔咬', 'multi', 0.6, 1]] }),
+  umbrella:     EN('破紙傘', 24, { spd: 1.2, weak: ['emberiron', 'thundercobalt'], res: ['frostnickel'], moves: [['傘骨戳', 'hit', 1.3, 2], ['落雪', 'all', 0.7, 2]] }),
+  ink_crow:     EN('墨鴉', 25, { fly: 40, spd: 1.5, weak: ['starsilver', 'mossgold'], res: ['nighttin'], moves: [['墨羽', 'all', 0.65, 2], ['啄字', 'hit', 1.2, 2], ['墨點', 'blind', 0.6, 1]] }),
   ink_alpha:    EN('墨水狼王', 26, { boss: true, hp: 0.7, scale: 2.8, weak: ['starsilver', 'mossgold'], res: ['nighttin'], mech: 'inkwolf', moves: [['狼王咬', 'hit', 1.7, 3], ['墨夜', 'blind', 0.7, 2], ['狼嚎', 'summon', 0, 1, 'ink_wolf']] }),
   unsent_letters:EN('未寄之信', 29, { boss: true, hp: 0.9, fly: 20, scale: 2.9, weak: ['emberiron', 'starsilver'], res: ['frostnickel'], mech: 'letters', moves: [['信紙風暴', 'all', 0.9, 3], ['沒說出口的話', 'sleep', 0.7, 2], ['退件', 'hit', 1.6, 2]] }),
 
@@ -235,5 +248,8 @@ const ENEMIES = {
   // ---- finale: 燼心邊境 (lv 29-35)
   furnace_warden:EN('帝國收爐衛兵', 30, { hp: 1.5, atk: 1.1, def: 1.4, weak: ['moonbismuth', 'nighttin'], moves: [['鎮壓', 'hit', 1.3, 3], ['收爐令', 'kids', 1.1, 1], ['盾陣', 'buff', 0, 1]] }),
   foundry_hound:EN('鑄塔機械犬', 31, { spd: 1.6, weak: ['rustcopper', 'frostnickel'], res: ['emberiron'], moves: [['機械咬', 'multi', 0.7, 3], ['熔渣', 'rust', 1.1, 1]] }),
+  slag_beast:   EN('熔渣獸', 31, { hp: 1.8, def: 1.5, spd: 0.7, weak: ['frostnickel', 'mossgold'], res: ['emberiron'], moves: [['熔岩爪', 'hit', 1.5, 3], ['熔渣潑', 'rust', 1.2, 2]] }),
+  rust_wraith:  EN('鏽魂', 30, { fly: 30, weak: ['starsilver', 'moonbismuth'], res: ['rustcopper'], moves: [['鏽之手', 'rust', 1.1, 3], ['嘆息', 'sleep', 0.5, 1], ['吸鐵', 'drain', 1.0, 1]] }),
+  iron_moth:    EN('鐵翅蛾', 29, { fly: 40, spd: 1.4, weak: ['thundercobalt', 'rustcopper'], res: ['frostnickel'], moves: [['鐵粉', 'all', 0.7, 2], ['燼眼', 'blind', 0.6, 1], ['撲擊', 'hit', 1.2, 2]] }),
   vahl:         EN('收爐官・瓦爾', 34, { boss: true, hp: 1.0, scale: 2.8, mech: 'vahl', moves: [['鐵冠拳', 'hit', 1.8, 3], ['收爐令', 'kids', 1.4, 2], ['熔鑄', 'all', 1.0, 2], ['強燒', 'buff', 0, 1]] }),
 };

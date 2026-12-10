@@ -10,7 +10,7 @@
 
   // ---------------------------------------------------------------- 米拉的風車農場
   MAPS.farm = {
-    ch: 2, lv: 7, bg: 'bg_map_farm', music: 'mu_town', musicVol: 0.35, ambient: 0xffd890, start: [266, 496, 'north'],
+    ch: 2, lv: 7, bg: 'bg_map_farm', music: 'mu_farm', musicVol: 0.35, ambient: 0xffd890, start: [266, 496, 'north'],
     walk: [R(238, 0, 300, 150), R(176, 140, 370, 330), R(300, 156, 400, 250), R(196, 320, 336, 512), R(150, 96, 240, 124), R(60, 88, 170, 126), R(150, 280, 200, 312)],
     blocks: [R(234, 252, 276, 292), R(272, 256, 320, 318), R(218, 276, 236, 298), R(128, 118, 252, 238), R(372, 196, 482, 312), R(60, 318, 222, 452), R(318, 318, 462, 452), R(304, 100, 326, 186), R(92, 60, 132, 106)],
     npcs: [
@@ -126,7 +126,7 @@
 
   // ---------------------------------------------------------------- the wheat maze and the moss field
   MAPS.wheat = {
-    ch: 2, lv: 13, bg: 'bg_map_wheat', music: 'mu_town', musicVol: 0.25, ambient: 0xc8f080, start: [258, 498, 'north'],
+    ch: 2, lv: 13, bg: 'bg_map_wheat', music: 'mu_farm', musicVol: 0.25, ambient: 0xc8f080, start: [258, 498, 'north'],
     walk: [R(215, 440, 300, 512), R(190, 320, 285, 450), R(205, 275, 300, 330), R(150, 240, 225, 300), R(90, 282, 225, 305), R(270, 300, 440, 335), R(420, 200, 486, 335),
       R(240, 190, 300, 280), R(220, 120, 290, 200), R(150, 50, 380, 130), R(40, 360, 120, 450), R(90, 425, 215, 470), R(250, 390, 470, 440)],
     blocks: [R(350, 250, 416, 312), R(112, 226, 152, 282), R(440, 160, 470, 232), R(50, 362, 80, 420)],
@@ -396,6 +396,7 @@
     },
     async farewell() {
       faceAll(this, 'west');
+      this.setMusic('mu_tears', 0.4);
       await this.say([
         [null, '回到風車農場的時候，天快亮了。米拉坐在雕像前面，抱著膝蓋。'],
         ['米拉', '……麥田不亮了。'],
@@ -426,6 +427,7 @@
       ]);
       this.flags.farewell = 1;
       this.bonusExp(30);
+      this.setMusic('mu_farm', 0.35);
     },
     async vahl() {
       faceAll(this, 'south');
@@ -479,5 +481,5 @@
   };
 
   // the end of chapter 1 now leads here
-  E.CHAPTER_END[2].next = null;
+  E.CHAPTER_END[2].next = { ch: 3, map: 'city' };
 })();
