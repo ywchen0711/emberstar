@@ -129,7 +129,9 @@
     }
     blocked(x, y) {
       const r = new Phaser.Geom.Rectangle(x - 16, y - 10, 32, 14);
-      if (this.walk && !this.walk.some((w) => w.contains(x - 14, y) && w.contains(x + 14, y))) return true;
+      // both feet and the middle must stand on walkable ground; they may stand on different
+      // rectangles, so two areas that only touch side by side still join up
+      if (this.walk && ![x - 14, x, x + 14].every((px) => this.walk.some((w) => w.contains(px, y)))) return true;
       return this.blocks.some((b) => Phaser.Geom.Intersects.RectangleToRectangle(r, b));
     }
     restGlow(t) {

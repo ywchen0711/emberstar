@@ -225,7 +225,7 @@
         const hpT = this.add.text(x + 216, y + 34, '', { fontFamily: SERIF, fontSize: 16, color: '#f3e3c3' }).setOrigin(1, 0);
         const mpT = this.add.text(x + 216, y + 62, '', { fontFamily: SERIF, fontSize: 14, color: '#a8c8ff' }).setOrigin(1, 0);
         const icon = this.add.image(x + 14, y + 112, 'i_pouch').setScale(0.42).setVisible(false);
-        const burnT = this.add.text(x + 34, y + 100, '', { fontFamily: FONT, fontSize: 18, color: '#ffd9a0' });
+        const burnT = this.add.text(x + 32, y + 101, '', { fontFamily: FONT, fontSize: 16, color: '#ffd9a0' });
         const rust = this.add.graphics();
         const rustL = this.add.text(x + 138, y + 100, '鏽', { fontFamily: FONT, fontSize: 16, color: '#c08050' });
         hud.add([box, name, bars, hpT, mpT, icon, burnT, rust, rustL]);
@@ -250,8 +250,9 @@
         // long lists grow upward out of the panel, on their own dark card
         const y0 = Math.min(PANEL_Y + 14, H - 16 - items.length * lh - (title ? 20 : 0));
         if (y0 < PANEL_Y + 14) {
-          const g = this.add.graphics(); g.fillStyle(0x0b0710, 0.9); g.fillRoundedRect(12, y0 - 12, 372, PANEL_Y - y0 + 24, 10);
-          g.lineStyle(2, 0xc8a060, 0.7); g.strokeRoundedRect(12, y0 - 12, 372, PANEL_Y - y0 + 24, 10);
+          // one card from the top of the list down to the bottom of the screen, so the panel line never runs through it
+          const g = this.add.graphics(); g.fillStyle(0x0b0710, 0.96); g.fillRoundedRect(12, y0 - 12, 372, H - 6 - (y0 - 12), 10);
+          g.lineStyle(2, 0xc8a060, 0.7); g.strokeRoundedRect(12, y0 - 12, 372, H - 6 - (y0 - 12), 10);
           this.menuC.add(g);
         }
         window.__menu = title || 'menu';
@@ -259,12 +260,19 @@
         const top = y0 + (title ? 20 : 0);
         const cur = this.add.text(x, top, '▶', { fontFamily: SERIF, fontSize: 20, color: '#ffd080' });
         this.menuC.add(cur);
+        // "name　cost" labels: the part after the first full-width space goes in its own column, lined up across rows
+        const style = (it) => ({ fontFamily: FONT, fontSize: items.length > 4 ? 21 : 24, color: it.disabled ? '#6a6060' : '#fff3d6' });
+        const parts = items.map((it) => { const k = it.label.indexOf('　'); return k < 0 ? [it.label, ''] : [it.label.slice(0, k), it.label.slice(k + 1).replace(/^　+/, '')]; });
+        const names = items.map((it, i) => this.add.text(x + 26, top + i * lh, parts[i][0], style(it)));
+        const col = x + 26 + Math.max(0, ...names.filter((t, i) => parts[i][1]).map((t) => t.width)) + 18;
         const rows = items.map((it, i) => {
-          const t = this.add.text(x + 26, top + i * lh, it.label, { fontFamily: FONT, fontSize: items.length > 4 ? 21 : 24, color: it.disabled ? '#6a6060' : '#fff3d6' });
-          t.setInteractive({ useHandCursor: !it.disabled });
-          t.on('pointerover', () => { if (!it.disabled) { idx = i; draw(); } });
-          t.on('pointerdown', () => { if (!it.disabled) { idx = i; done(i); } });
-          this.menuC.add(t);
+          const t = names[i];
+          const tail = parts[i][1] ? this.add.text(col, top + i * lh, parts[i][1], style(it)) : null;
+          // the whole row is clickable, not only the letters
+          const hit = this.add.zone(x, top + i * lh, 372 - x, lh).setOrigin(0).setInteractive({ useHandCursor: !it.disabled });
+          hit.on('pointerover', () => { if (!it.disabled) { idx = i; draw(); } });
+          hit.on('pointerdown', () => { if (!it.disabled) { idx = i; done(i); } });
+          this.menuC.add([t, hit]); if (tail) this.menuC.add(tail);
           return t;
         });
         const draw = () => {
@@ -288,7 +296,8 @@
           else if (cancel && (code === 'Escape' || code === 'KeyX' || code === 'Backspace')) done(-1);
         };
         if (cancel) {
-          const back = this.add.text(360, H - 30, '返回', { fontFamily: FONT, fontSize: 18, color: '#c9a878' }).setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
+          // on the title line, top right of the menu, clear of the options
+          const back = this.add.text(360, title ? y0 + 8 : H - 30, '返回', { fontFamily: FONT, fontSize: 18, color: '#c9a878' }).setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
           back.on('pointerdown', () => done(-1));
           this.menuC.add(back);
         }
